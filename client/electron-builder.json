@@ -1,0 +1,132 @@
+{
+  "appId": "com.ridgericetalk.desktop",
+  "productName": "RidgeRiceTalk",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist",
+    "dist-electron",
+    "package.json"
+  ],
+  "asarUnpack": [
+    "node_modules/@nut-tree-fork/**/*"
+  ],
+  "extraResources": [
+    {
+      "from": "resources/wireguard",
+      "to": "wireguard",
+      "filter": ["**/*"]
+    },
+    {
+      "from": "node_modules/the-wireguard-effect/dist/win32-amd64-wireguard.exe",
+      "to": "wireguard/win32-amd64-wireguard.exe"
+    },
+    {
+      "from": "node_modules/the-wireguard-effect/dist/win32-amd64-wireguard-go.exe",
+      "to": "wireguard/win32-amd64-wireguard-go.exe"
+    },
+    {
+      "from": "node_modules/the-wireguard-effect/dist/wintun.dll",
+      "to": "wireguard/wintun.dll"
+    },
+    {
+      "from": "resources/easytier",
+      "to": "easytier",
+      "filter": ["**/*"]
+    },
+    {
+      "from": "native-screenshare/native_screenshare.win32-x64-msvc.node",
+      "to": "native-screenshare/native_screenshare.win32-x64-msvc.node"
+    },
+    {
+      "from": "native-screenshare/avcodec-62.dll",
+      "to": "native-screenshare/avcodec-62.dll"
+    },
+    {
+      "from": "native-screenshare/avutil-60.dll",
+      "to": "native-screenshare/avutil-60.dll"
+    },
+    {
+      "from": "native-screenshare/swscale-9.dll",
+      "to": "native-screenshare/swscale-9.dll"
+    },
+    {
+      "from": "native-screenshare/avdevice-62.dll",
+      "to": "native-screenshare/avdevice-62.dll"
+    },
+    {
+      "from": "native-screenshare/avfilter-11.dll",
+      "to": "native-screenshare/avfilter-11.dll"
+    },
+    {
+      "from": "native-screenshare/avformat-62.dll",
+      "to": "native-screenshare/avformat-62.dll"
+    },
+    {
+      "from": "native-screenshare/swresample-6.dll",
+      "to": "native-screenshare/swresample-6.dll"
+    },
+    {
+      "from": "build/icon-256.png",
+      "to": "icons/icon-256.png"
+    },
+    {
+      "from": "build/tray-icon.png",
+      "to": "icons/tray-icon.png"
+    },
+    {
+      "from": "build/tray-icon-16.png",
+      "to": "icons/tray-icon-16.png"
+    },
+    {
+      "from": "build/icons/tray/tray-icon-20.png",
+      "to": "icons/tray/tray-icon-20.png"
+    },
+    {
+      "from": "build/icons/tray/tray-icon-24.png",
+      "to": "icons/tray/tray-icon-24.png"
+    },
+    {
+      "from": "build/icons/tray/tray-icon-32.png",
+      "to": "icons/tray/tray-icon-32.png"
+    },
+    {
+      "from": "build/icons/tray/tray-icon-light-16.png",
+      "to": "icons/tray/tray-icon-light-16.png"
+    },
+    {
+      "from": "build/icons/tray/tray-icon-light-20.png",
+      "to": "icons/tray/tray-icon-light-20.png"
+    },
+    {
+      "from": "build/icons/tray/tray-icon-light-24.png",
+      "to": "icons/tray/tray-icon-light-24.png"
+    },
+    {
+      "from": "build/icons/tray/tray-icon-light-32.png",
+      "to": "icons/tray/tray-icon-light-32.png"
+    }
+  ],
+  "win": {
+    "target": [
+      { "target": "nsis", "arch": ["x64"] },
+      { "target": "portable", "arch": ["x64"] }
+    ],
+    "icon": "build/icon-256.png",
+    "signAndEditExecutable": true
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "RidgeRiceTalk"
+  },
+  "portable": {
+    "artifactName": "${productName}-${version}-portable.exe",
+    "unpackDirName": true
+  },
+  "npmRebuild": false
+}

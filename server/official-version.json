@@ -1,0 +1,4 @@
+{
+  "version": "1.0.0",
+  "note": "正式发布版本号（与内部开发版本 server/core/version/version.go 分离）。仅正式出包使用：build-offline-bundle.sh --official；开发构建忽略本文件。"
+}

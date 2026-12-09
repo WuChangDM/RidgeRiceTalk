@@ -1,0 +1,384 @@
+{
+  "version": 2,
+  "generator": "dev-scripts/test/gen_minigame_sfx.py",
+  "sampleRate": 16000,
+  "format": "wav",
+  "channels": 1,
+  "bitsPerSample": 16,
+  "peakDbfs": -3.0,
+  "master": 80,
+  "groups": {
+    "ui": 60,
+    "table": 80,
+    "voice": 70,
+    "result": 90
+  },
+  "priority": {
+    "result": 100,
+    "voice": 80,
+    "table": 60,
+    "ui": 30
+  },
+  "totalBytes": 213684,
+  "games": {
+    "riichi": {
+      "deal": {
+        "key": "riichi.deal",
+        "file": "riichi/deal.wav",
+        "group": "table",
+        "volume": 70,
+        "defaultOn": true,
+        "bytes": 8844,
+        "durationMs": 275
+      },
+      "draw": {
+        "key": "riichi.draw",
+        "file": "riichi/draw.wav",
+        "group": "table",
+        "volume": 55,
+        "defaultOn": true,
+        "bytes": 1324,
+        "durationMs": 40
+      },
+      "discard": {
+        "key": "riichi.discard",
+        "file": "riichi/discard.wav",
+        "group": "table",
+        "volume": 70,
+        "defaultOn": true,
+        "bytes": 3244,
+        "durationMs": 100
+      },
+      "call": {
+        "key": "riichi.call",
+        "file": "riichi/call.wav",
+        "group": "voice",
+        "volume": 85,
+        "defaultOn": true,
+        "bytes": 6764,
+        "durationMs": 210
+      },
+      "riichi": {
+        "key": "riichi.riichi",
+        "file": "riichi/riichi.wav",
+        "group": "voice",
+        "volume": 90,
+        "defaultOn": true,
+        "bytes": 12844,
+        "durationMs": 400
+      },
+      "riichi-stick": {
+        "key": "riichi.riichi-stick",
+        "file": "riichi/riichi-stick.wav",
+        "group": "table",
+        "volume": 60,
+        "defaultOn": true,
+        "bytes": 2444,
+        "durationMs": 75
+      },
+      "win": {
+        "key": "riichi.win",
+        "file": "riichi/win.wav",
+        "group": "result",
+        "volume": 95,
+        "defaultOn": true,
+        "bytes": 12684,
+        "durationMs": 395
+      },
+      "ron": {
+        "key": "riichi.ron",
+        "file": "riichi/ron.wav",
+        "group": "result",
+        "volume": 85,
+        "defaultOn": true,
+        "bytes": 10604,
+        "durationMs": 330
+      },
+      "draw-game": {
+        "key": "riichi.draw-game",
+        "file": "riichi/draw-game.wav",
+        "group": "result",
+        "volume": 60,
+        "defaultOn": true,
+        "bytes": 6444,
+        "durationMs": 200
+      },
+      "score": {
+        "key": "riichi.score",
+        "file": "riichi/score.wav",
+        "group": "ui",
+        "volume": 40,
+        "defaultOn": false,
+        "bytes": 3244,
+        "durationMs": 100
+      },
+      "warn": {
+        "key": "riichi.warn",
+        "file": "riichi/warn.wav",
+        "group": "voice",
+        "volume": 65,
+        "defaultOn": true,
+        "bytes": 1804,
+        "durationMs": 55
+      },
+      "turn": {
+        "key": "riichi.turn",
+        "file": "riichi/turn.wav",
+        "group": "voice",
+        "volume": 70,
+        "defaultOn": true,
+        "bytes": 5484,
+        "durationMs": 170
+      }
+    },
+    "doudizhu": {
+      "deal": {
+        "key": "ddz.deal",
+        "file": "doudizhu/deal.wav",
+        "group": "table",
+        "volume": 70,
+        "defaultOn": true,
+        "bytes": 6444,
+        "durationMs": 200
+      },
+      "bid": {
+        "key": "ddz.bid",
+        "file": "doudizhu/bid.wav",
+        "group": "ui",
+        "volume": 55,
+        "defaultOn": true,
+        "bytes": 1964,
+        "durationMs": 60
+      },
+      "landlord": {
+        "key": "ddz.landlord",
+        "file": "doudizhu/landlord.wav",
+        "group": "voice",
+        "volume": 85,
+        "defaultOn": true,
+        "bytes": 8684,
+        "durationMs": 270
+      },
+      "play-single": {
+        "key": "ddz.play-single",
+        "file": "doudizhu/play-single.wav",
+        "group": "table",
+        "volume": 65,
+        "defaultOn": true,
+        "bytes": 1964,
+        "durationMs": 60
+      },
+      "play-pair": {
+        "key": "ddz.play-pair",
+        "file": "doudizhu/play-pair.wav",
+        "group": "table",
+        "volume": 70,
+        "defaultOn": true,
+        "bytes": 4204,
+        "durationMs": 130
+      },
+      "play-straight": {
+        "key": "ddz.play-straight",
+        "file": "doudizhu/play-straight.wav",
+        "group": "table",
+        "volume": 75,
+        "defaultOn": true,
+        "bytes": 5164,
+        "durationMs": 160
+      },
+      "play-bomb": {
+        "key": "ddz.play-bomb",
+        "file": "doudizhu/play-bomb.wav",
+        "group": "result",
+        "volume": 95,
+        "defaultOn": true,
+        "bytes": 7084,
+        "durationMs": 220
+      },
+      "pass": {
+        "key": "ddz.pass",
+        "file": "doudizhu/pass.wav",
+        "group": "ui",
+        "volume": 45,
+        "defaultOn": true,
+        "bytes": 3884,
+        "durationMs": 120
+      },
+      "report": {
+        "key": "ddz.report",
+        "file": "doudizhu/report.wav",
+        "group": "voice",
+        "volume": 80,
+        "defaultOn": true,
+        "bytes": 5964,
+        "durationMs": 185
+      },
+      "multiplier": {
+        "key": "ddz.multiplier",
+        "file": "doudizhu/multiplier.wav",
+        "group": "result",
+        "volume": 80,
+        "defaultOn": true,
+        "bytes": 3884,
+        "durationMs": 120
+      },
+      "win": {
+        "key": "ddz.win",
+        "file": "doudizhu/win.wav",
+        "group": "result",
+        "volume": 95,
+        "defaultOn": true,
+        "bytes": 12396,
+        "durationMs": 386
+      },
+      "lose": {
+        "key": "ddz.lose",
+        "file": "doudizhu/lose.wav",
+        "group": "result",
+        "volume": 85,
+        "defaultOn": true,
+        "bytes": 12204,
+        "durationMs": 380
+      },
+      "tick": {
+        "key": "ddz.tick",
+        "file": "doudizhu/tick.wav",
+        "group": "voice",
+        "volume": 50,
+        "defaultOn": true,
+        "bytes": 1484,
+        "durationMs": 45
+      }
+    },
+    "xiangqi": {
+      "move": {
+        "key": "xq.move",
+        "file": "xiangqi/move.wav",
+        "group": "table",
+        "volume": 75,
+        "defaultOn": true,
+        "bytes": 3244,
+        "durationMs": 100
+      },
+      "capture": {
+        "key": "xq.capture",
+        "file": "xiangqi/capture.wav",
+        "group": "table",
+        "volume": 85,
+        "defaultOn": true,
+        "bytes": 4524,
+        "durationMs": 140
+      },
+      "check": {
+        "key": "xq.check",
+        "file": "xiangqi/check.wav",
+        "group": "voice",
+        "volume": 90,
+        "defaultOn": true,
+        "bytes": 7564,
+        "durationMs": 235
+      },
+      "checkmate": {
+        "key": "xq.checkmate",
+        "file": "xiangqi/checkmate.wav",
+        "group": "result",
+        "volume": 90,
+        "defaultOn": true,
+        "bytes": 12844,
+        "durationMs": 400
+      },
+      "draw": {
+        "key": "xq.draw",
+        "file": "xiangqi/draw.wav",
+        "group": "result",
+        "volume": 60,
+        "defaultOn": true,
+        "bytes": 7724,
+        "durationMs": 240
+      },
+      "illegal": {
+        "key": "xq.illegal",
+        "file": "xiangqi/illegal.wav",
+        "group": "ui",
+        "volume": 45,
+        "defaultOn": true,
+        "bytes": 3564,
+        "durationMs": 110
+      },
+      "undo": {
+        "key": "xq.undo",
+        "file": "xiangqi/undo.wav",
+        "group": "ui",
+        "volume": 50,
+        "defaultOn": true,
+        "bytes": 1644,
+        "durationMs": 50
+      },
+      "resign": {
+        "key": "xq.resign",
+        "file": "xiangqi/resign.wav",
+        "group": "result",
+        "volume": 70,
+        "defaultOn": true,
+        "bytes": 6444,
+        "durationMs": 200
+      },
+      "select": {
+        "key": "xq.select",
+        "file": "xiangqi/select.wav",
+        "group": "ui",
+        "volume": 30,
+        "defaultOn": false,
+        "bytes": 940,
+        "durationMs": 28
+      },
+      "hover": {
+        "key": "xq.hover",
+        "file": "xiangqi/hover.wav",
+        "group": "ui",
+        "volume": 25,
+        "defaultOn": false,
+        "bytes": 1644,
+        "durationMs": 50
+      }
+    },
+    "ui": {
+      "click": {
+        "key": "ui.click",
+        "file": "ui/click.wav",
+        "group": "ui",
+        "volume": 55,
+        "defaultOn": true,
+        "bytes": 1164,
+        "durationMs": 35
+      },
+      "panel-open": {
+        "key": "ui.panel-open",
+        "file": "ui/panel-open.wav",
+        "group": "ui",
+        "volume": 50,
+        "defaultOn": true,
+        "bytes": 2924,
+        "durationMs": 90
+      },
+      "panel-close": {
+        "key": "ui.panel-close",
+        "file": "ui/panel-close.wav",
+        "group": "ui",
+        "volume": 50,
+        "defaultOn": true,
+        "bytes": 2924,
+        "durationMs": 90
+      },
+      "error": {
+        "key": "ui.error",
+        "file": "ui/error.wav",
+        "group": "ui",
+        "volume": 60,
+        "defaultOn": true,
+        "bytes": 5484,
+        "durationMs": 170
+      }
+    }
+  }
+}

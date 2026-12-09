@@ -1,0 +1,21 @@
+{
+  "name": "native-screenshare",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RidgeRiceTalk screenshare native module (FFmpeg dual-track encode + LiveKit PreEncoded)",
+  "license": "MIT",
+  "scripts": {
+    "build": "napi build --release --platform",
+    "build:debug": "napi build --platform"
+  },
+  "napi": {
+    "name": "native_screenshare",
+    "triples": {
+      "defaults": false,
+      "additional": ["x86_64-pc-windows-msvc"]
+    }
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^2.18.0"
+  }
+}

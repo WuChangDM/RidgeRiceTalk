@@ -1,0 +1,97 @@
+# ===========================================
+# RidgeRiceTalk Windows Client - .gitignore
+# ===========================================
+
+# ---------- 依赖 ----------
+node_modules/
+
+# ---------- 构建产物 ----------
+dist/
+dist-electron/
+out/
+build/Release/
+
+# ---------- 发布产物 ----------
+release/
+release-new/
+release-*/
+# 保留版本记录文档
+!release/VERSIONS.md
+*.exe
+*.exe.blockmap
+*.dmg
+*.AppImage
+*.snap
+*.deb
+*.rpm
+latest.yml
+builder-debug.yml
+
+# ---------- Rust 构建产物 ----------
+# 2.2.0 删旧线：src/audio-processor（RNNoise 旧链路）已整体移除，其忽略规则随之删除。
+
+# 例外：native-screenshare 的 .node 是发布冻结件，**必须入库**（当前锚 build#9，
+# 见 native.freeze.json），由 scripts/verify-native-frozen.mjs fail-closed 校验，
+# 因此不在此忽略；说明见 文档/05-工程规范与运维/发布前检查清单-2.0.0-原生模块冻结与回滚.md
+
+# ---------- 日志 ----------
+*.log
+dev.log
+electron-stderr.log
+logs/
+
+# ---------- TypeScript 构建缓存 ----------
+*.tsbuildinfo
+
+# ---------- 环境配置 ----------
+.env
+.env.local
+.env.production
+.env.production.local
+
+# ---------- 测试产物 ----------
+playwright-report/
+test-results/
+e2e-results/
+
+# ---------- 运行时数据 ----------
+.data/
+data/
+storage/
+
+# ---------- IDE ----------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 临时文件 ----------
+*.tmp
+*.bak
+*.orig
+tmp/
+temp/
+tmp_*
+preview-output/
+preview-*.mjs
+vite.preview.config.*
+
+# ---------- 开发构建输出 ----------
+release-dev/
+
+
+# ---------- 压缩包 ----------
+*.zip
+*.tar.gz
+*.rar
+*.7z
+*.tar
+
+# ---------- 大文件 ----------
+*.blockmap

@@ -1,0 +1,857 @@
+{
+  "schema": "rrt-native-freeze/v1",
+  "updatedAt": "2026-11-21T14:28:46.778Z",
+  "updatedBy": "claude T-VER-08 evidence 回填（L2/L4/L5+cargo 三连+出包链）",
+  "note": "屏幕共享原生模块冻结构建件清单（D8）。active 为当前唯一锚；history 仅供历史包核对，禁止当作当前锚。校验：node scripts/verify-native-frozen.mjs；重建须 --update-freeze 并 Lead 批准，重建后 .node+freeze+证据须同笔提交。",
+  "module": {
+    "name": "native-screenshare",
+    "path": "native-screenshare/native_screenshare.win32-x64-msvc.node",
+    "packagedPath": "resources/native-screenshare/native_screenshare.win32-x64-msvc.node"
+  },
+  "active": {
+    "buildId": "build#20",
+    "sha256": "c3a4fbc0d235be3ef4c9c013fb0504171dff43f782fc7947acd4cbdcde261787",
+    "bytes": 31480832,
+    "mtime": "2026-12-08T15:14:12+08:00",
+    "buildHead": "b4d974690cbd9df60d801eaba8d5ad8e35373cf1",
+    "buildSourceNote": "build 树=b4d9746；由 --update-freeze 登记",
+    "builtAt": "2026-12-08T15:14:17+08:00",
+    "builder": "build-native-screenshare.mjs --update-freeze",
+    "toolchain": {
+      "cargo": "1.99.1 (5f94df478 2026-08-27)",
+      "rustToolchain": "stable-x86_64-pc-windows-msvc",
+      "msvc": "unknown",
+      "node": "v24.10.0"
+    },
+    "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=build#20",
+    "evidence": {
+      "buildLog": "(未提供 --log)",
+      "matrixLog": null,
+      "gateLog": null,
+      "injectLog": null,
+      "cargoLog": null,
+      "gateResult": "未验证（登记新锚后需补跑矩阵/闸门并回填证据）"
+    },
+    "status": "frozen-pending-verification"
+  },
+  "history": [
+    {
+      "buildId": "build#19",
+      "sha256": "2882521e18adab9ed5b48242d27917fc6b5b865cd7f3b240205c0b38cb61a8ce",
+      "bytes": 31472640,
+      "mtime": "2026-11-29T02:16:27+08:00",
+      "buildHead": "b1669a49f825f0d25d0757703d6777a45a81453e",
+      "buildSourceNote": "build 树=b1669a4；由 --update-freeze 登记",
+      "builtAt": "2026-11-29T02:16:29+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v24.10.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=build#19",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/build19-tp43-05.log（增量构建 sha=2882521e18adab9ed5b48242d27917fc6b5b865cd7f3b240205c0b38cb61a8ce）",
+        "matrixLog": null,
+        "gateLog": "tests/2026-11-29-T-P43-05-终验/（kill-renderer-5rounds.jsonl+fault-injection.md+l2/ 报告+l4/ JSONL+soak JSONL，2026-11-29）",
+        "injectLog": null,
+        "cargoLog": "C:/RiceTalk/tmp/p41-03-bench/（T-P43-03 复验 277 passed/0 failed/2 ignored，2026-11-28；本卡零源码改动增量重建）",
+        "gateResult": "PASS 2026-11-29（verify-packaged --exe --gate 双 PASS：worktree sha 2882521e…=extracted sha 逐位一致 31472640B、extraResources 映射对、asar 无重复；音频三件套 L2 4/4 PASS（BitExact 40c30ad4 六锚一致）/L4 双端 aec=render/render pub 1946+1990 drop=0/L5 600s pub 60540+60582 drop=0 reconnects=0 underruns=0；kill-renderer×5 崩溃隔离三时点全 PASS+故障注入降级 PASS——T-P43-05 终验）"
+      },
+      "status": "frozen-2.4.0-anchor",
+      "supersededBy": "build#20",
+      "supersededAt": "2026-12-08T15:14:17+08:00"
+    },
+    {
+      "buildId": "build#18",
+      "sha256": "e74429a82b1ffc257c0814de3c3d170794ff9e2798d7b0f62895a43bd1024fd2",
+      "bytes": 31206400,
+      "mtime": "2026-11-23T02:37:03+08:00",
+      "buildHead": "9c9d19b4edc702dded8ec560b2782f186b40a9fe",
+      "buildSourceNote": "build 树=9c9d19b；由 --update-freeze 登记",
+      "builtAt": "2026-11-23T02:39:19+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v24.10.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=build#18",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/build18-tp42-01.log（登记时构建；本轮复验产物 sha 逐位一致 e74429a82b1ffc25）",
+        "matrixLog": null,
+        "gateLog": "tests/p42/bench/（T-P42-01 台架：验收①cargo 9 矩阵用例+验收②双端走查四项+验收③downlinkTracks 对比 JSONL，2026-11-23）",
+        "injectLog": null,
+        "cargoLog": "C:/RiceTalk/tmp/p42-bench/cargo-test-tp42-01.log（260 passed/0 failed，含 nae::downlink::tests tp42_matrix_* 9 用例）+ cargo-clippy-build-tp42-01.log（clippy --all-targets -D warnings EXIT=0 + build EXIT=0，2026-11-23）",
+        "gateResult": "PASS——T-P42-01 四条验收：①cargo test 9 用例（tp42_matrix_{audio,video,unknown}×{off,shadow,on}）全绿+260/0；②真机走查①说话高亮（B 端 boxShadow #2ecc71+isSpeaking=true+audioLevel=0.125）②按人音量（UI 滑条→store 29↔29+重置 100%）③音乐 bot（订阅 bot-music 轨+downlinkTracks 1→2+worker Play started→playout completed）④共享观看（canvas 1920×1080+截图同帧）；③downlinkTracks 改造后 30 样本恒 1/connected 30/30/dropped=0/underruns 恒定（audio-coexist-t-p42-01-after.jsonl vs 改造前 audio-coexist-*.jsonl 62 条全 0 同口径不回归）；④clippy 0+build 0"
+      },
+      "status": "frozen-2.3.0-anchor",
+      "supersededBy": "build#19",
+      "supersededAt": "2026-11-29T02:16:29+08:00"
+    },
+    {
+      "buildId": "build#17",
+      "sha256": "5eba0e1804d7795d741f2fb9e1cfd5761b749038714a107703ced3393a3753ed",
+      "bytes": 30163968,
+      "mtime": "2026-11-21T18:04:25+08:00",
+      "buildHead": "00c9f53a6d0d886d9e262f6a70a29c23bf138d4e",
+      "buildSourceNote": "build 树=00c9f53；由 --update-freeze 登记",
+      "builtAt": "2026-11-21T21:41:47+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v24.10.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=build#17",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/build17.log（登记时增量构建 46.76s 零源码改动，sha 与 KV-2601 台架验证产物逐位一致；cargo build 含于该轮）",
+        "matrixLog": null,
+        "gateLog": "tests/2026-11-17-P3P4统一验收/（台账+weaknet-report+server-governance-report，T-VER-05/06 执行）",
+        "injectLog": "tests/2026-11-10-2.2.0-音频自研评测/l4/build17/（L4 双端 jsonl+显式反例）与 l5/build17/（L5 600s 三件套）",
+        "cargoLog": "C:/RiceTalk/tmp/kv2601/cargo-test-build17.log（232 passed/0 failed @build#17 树）+ clippy --all-targets -D warnings 0（2026-11-21 复跑）",
+        "gateResult": "PASS——L2 4/4 PASS BitExact 40c30ad478af…与 build#12/#14/#15 逐位一致；L4 VERDICT PASS（B loopback aec=off/off pub 5980 drop=0）+显式反例 aec=render/render；L5 600s 双端 pub≈60039/60031 drop=0 reconn=0 underruns=0 RSS ±2.0MB 19 点；cargo 232/232+clippy 0+tsc 0+vitest 169 files 1597 passed+9 expected fail；verify-native-frozen --gate 于证据回填+status 轮换后复跑 exit 0（T-VER-08 验收④）"
+      },
+      "status": "frozen-2.3.0-anchor",
+      "supersededBy": "build#18",
+      "supersededAt": "2026-11-23T02:39:19+08:00"
+    },
+    {
+      "buildId": "P3B-12-cap2pub",
+      "sha256": "9d347f3a5241831f6bcbb4b1f63105f56efeeeb086047886294a1127292031eb",
+      "bytes": 30140928,
+      "mtime": "2026-11-20T04:55:27+08:00",
+      "buildHead": "3c38d79224d2b8900144df340f8eeaf6ba1b6b11",
+      "buildSourceNote": "build 树=3c38d79；由 --update-freeze 登记",
+      "builtAt": "2026-11-20T05:57:44+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "VS Build Tools 17.0 (vcvars64)",
+        "node": "v20.20.2"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-12-cap2pub",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/p3b12/build-freeze.log",
+        "matrixLog": null,
+        "gateLog": "tests/2026-11-03-P3屏幕共享/evidence/p3b/p3b12-gate-final.log",
+        "injectLog": null,
+        "cargoLog": null,
+        "gateResult": "PASS（--gate --expect-config 于冻结提交 8513e82 后复跑 exit 0，详见 gateLog；expect 三项随 release-gate.json 轮换同步）"
+      },
+      "status": "frozen-p3b12-anchor",
+      "supersededBy": "build#17",
+      "supersededAt": "2026-11-21T21:41:47+08:00"
+    },
+    {
+      "at": "2026-11-19T22:04:26.890Z",
+      "buildId": "P3B-12-cap2pub",
+      "action": "gate-backfill",
+      "note": "verify-native-frozen --gate --expect-config 于冻结提交 8513e82（锚轮换）后复跑 exit 0；status 置 frozen-p3b12-anchor"
+    },
+    {
+      "buildId": "P3B-10-content-policy",
+      "sha256": "6b74bdebd7e79d3a8b37ba813bef7898e419b8d9edda94c1e20821ce643b89d1",
+      "bytes": 30138880,
+      "mtime": "2026-11-19T23:24:43+08:00",
+      "buildHead": "e53700700c7c8e60aae7d573642b01b0a44b470f",
+      "buildSourceNote": "build 树=e537007；由 --update-freeze 登记",
+      "builtAt": "2026-11-19T23:31:54+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v24.10.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-10-content-policy",
+      "evidence": {
+        "buildLog": "tests/2026-11-03-P3屏幕共享/evidence/p3b10/build-native-release.log",
+        "gateResult": "PASS：cargo test 223/0 + clippy 0 + release build OK（build-native-release.log）；verify-native-frozen --gate 全矩阵 PASS（gate-final.log）；真机直推 10.7min 六相位混合内容 encoderRestarts=0（accept2-direct.jsonl/accept2-direct-stdout.log）；策略日志与 switches 一一对应+5s 防抖 minSwitchGapMs=59767（accept3-policy-stderr.log）；发布侧对齐器联动实证（accept3-aligner-pubside.log）"
+      },
+      "status": "frozen-p3b10-anchor",
+      "supersededBy": "P3B-12-cap2pub",
+      "supersededAt": "2026-11-20T05:57:44+08:00"
+    },
+    {
+      "buildId": "P3B-10-content-policy",
+      "sha256": "b523bd289be6d86895c9ad17c7e600c91fb3ddfb7392988e974457cf88085b55",
+      "bytes": 29997568,
+      "mtime": "2026-11-19T20:58:22+08:00",
+      "buildHead": "e53700700c7c8e60aae7d573642b01b0a44b470f",
+      "buildSourceNote": "build 树=e537007；由 --update-freeze 登记",
+      "builtAt": "2026-11-19T21:16:42+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v24.10.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=build#p3b10-content-policy",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/p3b10-native-build.log",
+        "matrixLog": null,
+        "gateLog": null,
+        "injectLog": null,
+        "cargoLog": null,
+        "gateResult": "未验证（登记新锚后需补跑矩阵/闸门并回填证据）"
+      },
+      "status": "frozen-pending-verification",
+      "supersededBy": "P3B-10-content-policy",
+      "supersededAt": "2026-11-19T23:31:54+08:00"
+    },
+    {
+      "buildId": "P3B-08",
+      "sha256": "71997f5f0cd3af251f4415af315e55d6bc14a9fa4d772d2cb773063211e77179",
+      "bytes": 29978112,
+      "mtime": "2026-11-19T15:30:09+08:00",
+      "buildHead": "03b7a638c51efa288bd4e025ece7ab17c37f1663",
+      "buildSourceNote": "build 树=03b7a63；由 --update-freeze 登记",
+      "builtAt": "2026-11-19T15:30:13+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v24.10.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-08",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/p3b08/（构建输出 buaxvkiqq：cargo build --release 5m45s；归档 tests/2026-11-03-P3屏幕共享/evidence/p3b08/，sha256=71997f5f…，29978112B）",
+        "matrixLog": "tests/2026-11-03-P3屏幕共享/evidence/p3b08/p3b08-dual-3min.log（验收① dual 3min：sS 53→3175 线性 ≈17帧/s、sD 恒 34、sPub=true、qS 1020→3175 同步增长、sAbk=1500）+ p3b08-single-2min.log（验收④ single 回归：qS 5287→7392 正常、sS 恒 3523、sPub=false、sD 恒 793 未发布态计数门）",
+        "gateLog": "tests/2026-11-03-P3屏幕共享/evidence/p3b08/p3b08-abr-witness.log（验收③ ABR 双源佐证：qTgt 全程 2181–2272 稳定不塌、sAbk 恒 1500、smooth_sent 同步增长；缺陷版对照 qTgt 2272→272 塌陷）+ verify-gate（冻结提交 d1db071 后复跑 exit 0，22 PASS/0 FAIL）+ iterations/ 两份失败样本（dual v1 rAF 节流 FAIL、keep-front v1 ParserError）",
+        "injectLog": "tests/2026-11-03-P3屏幕共享/evidence/p3b08/p3b08-publish.mjs（验收脚本 --phase dual|stop|single，判据 sSGrew+(sAbk>0||seenSmooth)，观看端 T-P3A-01 恒退订 screen-smooth 属预期→「SFU 可见」以 publish_track 成功+smooth_sent 增长为准）+ abr-witness.mjs + probe-motion.mjs + keep-front.ps1/.cs（窗口保活 v2：分区摆放+发布窗 TOPMOST，hidden=false）",
+        "cargoLog": "tests/2026-11-03-P3屏幕共享/evidence/p3b08/cargo-test-p3b08.log（cargo test --lib 217 passed / 0 failed，+2 用例 request_keyframe_track_routes_per_track/motion_track_budget_zero_when_disabled；clippy --release -D warnings exit 0；tsc --noEmit exit 0）",
+        "gateResult": "T-P3B-08 于 2026-11-19 台架验收 4/4 PASS（验收① dual 3min sS 53→3175+sPub=true+sAbk=1500；② stop 2s 内停增 sPub=false；④ single 回归 qS 正常+sS 恒+sPub=false；③ ABR 佐证 qTgt 2181–2272 不塌+缺陷版对照 272 塌陷实证）。ABR min() 合并缺陷修正：quality 源唯一驱动 ABR（与 T-P3B-05 决策链一致），smooth 源只 poll 记录诊断（PUB_SMOOTH_ABR_LAST_KBPS）；「两轨合计预算」以放行值扣减实现（motion_track_budget_kbps 2000→q_eff clamp[200,8000]）。观看端退订 screen-smooth 属 T-P3A-01 预期，视口选轨属 T-P3B-09"
+      },
+      "status": "frozen-p3b08-anchor",
+      "verifiedAt": "2026-11-19",
+      "supersededBy": "build#p3b10-content-policy",
+      "supersededAt": "2026-11-19T21:16:42+08:00"
+    },
+    {
+      "buildId": "P3B-08",
+      "sha256": "61022eb52cd9889bcb8ab1e6ab57bf45c0814d91a97bcbb85b3854e96a0aa396",
+      "bytes": 29986304,
+      "mtime": "2026-11-19T14:42:38+08:00",
+      "buildHead": "03b7a638c51efa288bd4e025ece7ab17c37f1663",
+      "buildSourceNote": "build 树=03b7a63；由 --update-freeze 登记",
+      "builtAt": "2026-11-19T14:42:42+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v24.10.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-08",
+      "evidence": {
+        "buildLog": "(未提供 --log)",
+        "matrixLog": null,
+        "gateLog": null,
+        "injectLog": null,
+        "cargoLog": null,
+        "gateResult": "未验证（登记新锚后需补跑矩阵/闸门并回填证据）"
+      },
+      "status": "frozen-pending-verification",
+      "supersededBy": "P3B-08",
+      "supersededAt": "2026-11-19T15:30:13+08:00"
+    },
+    {
+      "buildId": "P3B-07",
+      "sha256": "c7196ea199b72f020b6d4623c16aa8ecfaf235c11a7483727ec1662a7b25430d",
+      "bytes": 30073344,
+      "mtime": "2026-11-19T12:26:51+08:00",
+      "buildHead": "71f6bb3431f8afed24cea2a8e62f10dba7fc9ddd",
+      "buildSourceNote": "build 树=71f6bb3；由 --update-freeze 登记",
+      "builtAt": "2026-11-19T12:26:56+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v22.16.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-07",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/p3b07/build-p3b07.log（归档 tests/2026-11-03-P3屏幕共享/evidence/p3b07/build-native-p3b07.log，sha256=c7196ea1…，30073344B）",
+        "matrixLog": "tests/2026-11-03-P3屏幕共享/evidence/p3b07/dualtrack-5min-samples.jsonl（双轨 5min：qF 109→2465/mF 15→2371 双计数同速 +2356、mRes=[1280,720]、totalKbps=792≤budget 6600（12%））+ singletrack-5min-samples.jsonl（单轨回归：mF 恒 2910、qF 3416→3962 正常、ABR tK=2272 稳定）",
+        "gateLog": "tests/2026-11-03-P3屏幕共享/evidence/p3b07/p3b07-verify-gate.log（verify-native-frozen --gate --expect-config 于冻结提交 7cc14ef+gate 锚轮换后复跑 exit 0，21 PASS/0 FAIL）+ verdict-dualtrack.json（overallPass=true：验收②③④+线程旁证 A=152→B=130→5s 后 130 无泄漏）",
+        "injectLog": "tests/2026-11-03-P3屏幕共享/evidence/p3b07/p3b07-dualtrack.mjs（台架 asar patch 版注入：main.js motion-track handler+preload.js setMotionTrackEnabled 桥；备份 app-p3a05-backup.asar）",
+        "cargoLog": "tests/2026-11-03-P3屏幕共享/evidence/p3b07/cargo-test-p3b07.log（cargo test --lib 215 passed / 0 failed，含 TrackKind/MotionState/双投/统计 6 新用例；clippy --all-targets -D warnings exit 0）",
+        "gateResult": "T-P3B-07 于 2026-11-19 双轨台架验收 4/4 PASS（evidence/p3b07/verdict-dualtrack.json overallPass=true）：①cargo test 215/0+clippy 0；②双轨 5min 双计数同速增长+motion 1280x720+合计 792kbps=预算 12%；③关停 5s 内 smooth 计数恒定（两轮复现）；④单轨回归 quality 正常+mF 恒定+mRes=[0,0]+线程 A=152→B=130→5s 后 130 无泄漏。qKbps=0 段判读：注入动画 tab 后台节流→画面静止→P3B-01 哈希门控正确抑制，双/单轨同步停恢复同源（非编码缺陷）。motion 双投跟随 quality 节流帧率（quality 停则 motion 停）——卡面「最低保 10fps」按「不随静态降到 1fps」口径；发布路由（screen-smooth 轨流出）属 T-P3B-08 文件域"
+      },
+      "status": "frozen-p3b07-anchor",
+      "verifiedAt": "2026-11-19",
+      "supersededBy": "P3B-08",
+      "supersededAt": "2026-11-19T14:42:42+08:00"
+    },
+    {
+      "buildId": "P3B-05-abr4",
+      "sha256": "c69d8b0bc2aded7bf027f66ba4a46db09118c6fb07202f094b71d582533c52d4",
+      "bytes": 30023680,
+      "mtime": "2026-11-19T09:26:12+08:00",
+      "buildHead": "738a19975dc7a1c57976b36ca6a4883f55e87947",
+      "buildSourceNote": "build 树=738a199；由 --update-freeze 登记",
+      "builtAt": "2026-11-19T09:26:16+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v22.16.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-05-abr4",
+      "evidence": {
+        "buildLog": "Z:/RIce/RICETALK/tests/2026-11-03-P3屏幕共享/evidence/p3b05/build-native-iter4.log",
+        "matrixLog": "Z:/RIce/RICETALK/tests/2026-11-03-P3屏幕共享/evidence/p3b05/weaknet-iter4.jsonl",
+        "gateLog": "Z:/RIce/RICETALK/tests/2026-11-03-P3屏幕共享/evidence/p3b05/verdict-static-iter4.json",
+        "injectLog": "Z:/RIce/RICETALK/tests/2026-11-03-P3屏幕共享/evidence/p3b05/verdict-weaknet-iter4.json",
+        "cargoLog": "Z:/RIce/RICETALK/tests/2026-11-03-P3屏幕共享/evidence/p3b05/cargo-test-iter4.log",
+        "gateResult": "cargo test 209/0 + clippy -D warnings 0 + 弱网台架 passReopen=true/passNoBlackScreen=true（200kbit 净限速 REMB 塌底→持续塌底 4 连放行重开，reoDelta=2）+ 静态基线复跑 57 样本 9.34min reoDelta=0（首轮 8.6min 后 REMB 真实瞬态拥塞触发 1 次正确降档，非防抖误触发，见 verdict-static-iter4-run1.json）+ EncodeStats 一致性 OK（evidence/p3b05/）；gate 终验提交后补"
+      },
+      "status": "frozen-p3b05-anchor",
+      "supersededBy": "P3B-07",
+      "supersededAt": "2026-11-19T12:26:56+08:00"
+    },
+    {
+      "buildId": "P3B-05-abr3",
+      "sha256": "f423787cf5c04ed77f8d96b0a3c99328a9778d60a896586bb24a913abb7b69bd",
+      "bytes": 30026752,
+      "mtime": "2026-11-19T08:04:05+08:00",
+      "buildHead": "738a19975dc7a1c57976b36ca6a4883f55e87947",
+      "buildSourceNote": "build 树=738a199；由 --update-freeze 登记",
+      "builtAt": "2026-11-19T08:04:08+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v22.16.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-05-abr3",
+      "evidence": {
+        "buildLog": "Z:/RIce/RICETALK/tests/2026-11-03-P3屏幕共享/evidence/p3b05/build-native-iter3.log",
+        "matrixLog": null,
+        "gateLog": null,
+        "injectLog": null,
+        "cargoLog": null,
+        "gateResult": "未验证（登记新锚后需补跑矩阵/闸门并回填证据）"
+      },
+      "status": "frozen-pending-verification",
+      "supersededBy": "P3B-05-abr4",
+      "supersededAt": "2026-11-19T09:26:16+08:00"
+    },
+    {
+      "buildId": "P3B-05-abr",
+      "sha256": "428685e3d164c36234458348d4895e6f95dc618013370641568681c3e143388b",
+      "bytes": 30023680,
+      "mtime": "2026-11-19T07:19:55+08:00",
+      "buildHead": "738a19975dc7a1c57976b36ca6a4883f55e87947",
+      "buildSourceNote": "build 树=738a199；由 --update-freeze 登记",
+      "builtAt": "2026-11-19T07:19:58+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v22.16.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-05-abr",
+      "evidence": {
+        "buildLog": "Z:/RIce/RICETALK/tests/2026-11-03-P3屏幕共享/evidence/p3b05/build-native.log",
+        "matrixLog": null,
+        "gateLog": null,
+        "injectLog": null,
+        "cargoLog": null,
+        "gateResult": "未验证（登记新锚后需补跑矩阵/闸门并回填证据）"
+      },
+      "status": "frozen-pending-verification",
+      "supersededBy": "P3B-05-abr3",
+      "supersededAt": "2026-11-19T08:04:08+08:00"
+    },
+    {
+      "buildId": "P3B-05-abr",
+      "sha256": "bc2d18a9c84033b1b294617fc6120a91056171256b194355f0f9d80945bcd268",
+      "bytes": 30023168,
+      "mtime": "2026-11-19T06:51:07+08:00",
+      "buildHead": "738a19975dc7a1c57976b36ca6a4883f55e87947",
+      "buildSourceNote": "build 树=738a199；由 --update-freeze 登记",
+      "builtAt": "2026-11-19T06:51:13+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v22.16.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-05-abr",
+      "evidence": {
+        "buildLog": "Z:/RIce/RICETALK/tests/2026-11-03-P3屏幕共享/evidence/p3b05/build-native.log",
+        "matrixLog": null,
+        "gateLog": null,
+        "injectLog": null,
+        "cargoLog": null,
+        "gateResult": "未验证（登记新锚后需补跑矩阵/闸门并回填证据）"
+      },
+      "status": "frozen-pending-verification",
+      "supersededBy": "P3B-05-abr",
+      "supersededAt": "2026-11-19T07:19:58+08:00"
+    },
+    {
+      "buildId": "P3B-05-abr",
+      "sha256": "e9e719ae8a7802c4dabbe223fdae78fe5a374041fa07ea079bc4e3252e19a0bc",
+      "bytes": 30024704,
+      "mtime": "2026-11-19T05:18:01+08:00",
+      "buildHead": "738a19975dc7a1c57976b36ca6a4883f55e87947",
+      "buildSourceNote": "build 树=738a199；由 --update-freeze 登记",
+      "builtAt": "2026-11-19T05:18:05+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v22.16.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-05-abr",
+      "evidence": {
+        "buildLog": "Z:/RIce/RICETALK/tests/2026-11-03-P3屏幕共享/evidence/p3b05/build-native.log",
+        "matrixLog": null,
+        "gateLog": null,
+        "injectLog": null,
+        "cargoLog": null,
+        "gateResult": "未验证（登记新锚后需补跑矩阵/闸门并回填证据）"
+      },
+      "status": "frozen-pending-verification",
+      "supersededBy": "P3B-05-abr",
+      "supersededAt": "2026-11-19T06:51:13+08:00"
+    },
+    {
+      "buildId": "P3B-03-content",
+      "sha256": "0a5e2265fc102947d9a112f2da38459ecf70328c34bf9c41e534a011a09f5772",
+      "bytes": 29944832,
+      "mtime": "2026-11-18T12:49:15+08:00",
+      "buildHead": "9d7edb4d22f101bb6615af224dd7c9d03a3b4e45",
+      "buildSourceNote": "build 树=9d7edb4；由 --update-freeze 登记",
+      "builtAt": "2026-11-19T03:11:28+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v22.16.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-03-content",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/p3b03/build-native-p3b03.log",
+        "matrixLog": null,
+        "gateLog": "(提交后复跑) tests/2026-11-03-P3屏幕共享/evidence/p3b03/p3b03-verify-gate.log",
+        "injectLog": null,
+        "cargoLog": "tests/2026-11-03-P3屏幕共享/evidence/p3b03/p3b03-cargo-test.log",
+        "gateResult": "cargo test 202/0 + clippy -D warnings 0 + 真机走查 overallPass=true（evidence/p3b03/）；gate 终验提交后补",
+        "walkthrough": "tests/2026-11-03-P3屏幕共享/evidence/p3b03/p3b03-verdict-content.json（五项全 true，1997 采样）"
+      },
+      "status": "frozen-p3b03-anchor",
+      "verifiedAt": "2026-11-19",
+      "supersededBy": "P3B-05-abr",
+      "supersededAt": "2026-11-19T05:18:05+08:00"
+    },
+    {
+      "buildId": "P3B-02-dirtyregion",
+      "sha256": "8270809f9ae5b0792f9ec1f7f9dad3c8d9ac462906f3932a95340a9f75ab7fb7",
+      "bytes": 29889536,
+      "mtime": "2026-11-18T09:52:20+08:00",
+      "buildHead": "a5287369fe92d70474497a85507dbcf374d720da",
+      "buildSourceNote": "build 树=a528736；由 --update-freeze 登记",
+      "builtAt": "2026-11-18T09:54:43+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v24.14.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-02-dirtyregion",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/p3b02-build-native.log（cargo release 4m19s 单次成功；LK_CUSTOM_WEBRTC=C:\\RiceTalk\\cache\\webrtc\\win-x64-release）",
+        "matrixLog": null,
+        "gateLog": "tests/2026-11-03-P3屏幕共享/evidence/p3b02/p3b02-verify-gate.log（verify-native-frozen --gate --expect-config 于 gate 锚轮换后复跑 exit 0，随 win 仓提交归档）",
+        "injectLog": null,
+        "cargoLog": "cargo test --lib 195 passed / 0 failed（新增 capture::tests 六用例：dirty_metrics_area_and_band/overlap_band_merge/empty_and_invalid、scroll_direction_states、dirty_regions_fallback、ratio_roundtrip）+ clippy --all-targets -D warnings exit 0（日志归档 tests/2026-11-03-P3屏幕共享/evidence/p3b02/）",
+        "gateResult": "T-P3B-02 于 2026-11-18 真机验收（本机 Win10 19045 不支持 WGC DirtyRegionMode）：①单测 fallback 语义（未启用返回 -1 语义退回网格值、启用时写入可读、未启用时写入不可见）通过；②真机默认路径日志出现「dirty regions 不支持，回退 Default」，采集/编码功能不受影响；③RRT_SS_NO_DIRTY=1 强制路径 dirty_enabled=false、无错误、采集 292 帧/5s+编码出流 283kbps（verdict-dirty-nodirty.json overallPass=true）；④静态门控回归三轮 suppRatio=1.000/avgKbps=0（安静桌面，网格 change_ratio 路径不受影响）。ReportOnly 数据档（静态<0.02/全屏视频>0.4）本机 ENV-BLOCKED（需 Win11 26100+），挂 known_issues 待 Win11 机复核；机制已由六单测+回退双路覆盖。数据 C:/RiceTalk/tmp/p3b02/ + 归档 tests/2026-11-03-P3屏幕共享/evidence/p3b02/"
+      },
+      "status": "frozen-p3b02-anchor",
+      "supersededBy": "P3B-03-content",
+      "supersededAt": "2026-11-19T03:11:28+08:00"
+    },
+    {
+      "buildId": "P3B-06-spspps",
+      "sha256": "880d810513b660f043205d8d713adce9310cfaddb2bed8e4105f3e6752afcb8b",
+      "bytes": 29838848,
+      "mtime": "2026-11-17T23:38:02+08:00",
+      "buildHead": "044c82ff69be940014f22d5b39f6be59dba84196",
+      "buildSourceNote": "build 树=044c82f；由 --update-freeze 登记",
+      "builtAt": "2026-11-17T23:38:11+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v24.14.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-06-spspps",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/p3b06-build-native.log（cargo release 4m36s 单次成功；LK_CUSTOM_WEBRTC=C:\\RiceTalk\\cache\\webrtc\\win-x64-release）",
+        "matrixLog": null,
+        "gateLog": "tests/2026-11-03-P3屏幕共享/evidence/p3b06/p3b06-verify-gate.log（verify-native-frozen --gate --expect-config 于 gate 锚轮换后复跑 exit 0，随 win 仓提交归档）",
+        "injectLog": null,
+        "cargoLog": "C:/RiceTalk/tmp/p3a08-cargo-test.log 同批口径：本卡 cargo test --lib 189 passed / 0 failed（新增 sps_pps_present_detect、sps_prepend_idempotent、sps_pps_parse_real_clip_keyframes）+ clippy --all-targets -D warnings exit 0（日志归档 tests/2026-11-03-P3屏幕共享/evidence/p3b06/）",
+        "gateResult": "T-P3B-06 于 2026-11-18 真机验收全 PASS：①cargo test --lib 189 passed/0 failed（三新单测：裸 IDR/自含流/3 字节起始码解析、前置幂等+缓存刷新、真实 clip detail-1080p30.h264 NAL 7/8/5 往返）；②直驱机制门 10/10 关键帧包自含 NAL 7/8/5 + 重开 10/10 首个 key 包即自含（extradata 捕获日志逐次出现，字节数随档位 49/51B 变化）；③双端真机中途入会 10/10 PASS（首帧 459-975ms p50=754 p95=975，vw=1920）+ 编码器重开路径 10/10 PASS（切档后 482-1691ms p50=816 p95=1691，vw 随档位 1280/1920/2560，发布端日志 21 次 extradata 捕获=每次重开缓存重建实证）；④PLI→IDR 回归 p95=64ms（T-P3B-04 修复不回退）。静态门控环境判读：桌面动画窗口下双锚（P3B-01/P3B-06）A/B 一致（安静桌面 suppRatio=1.000、动画桌面均 FAIL），合成素材 shift+=30 对照 sup=0 证实判据受素材量化伪影影响——非代码回归。数据 C:/RiceTalk/tmp/p3b06/{verdict-spspps,verdict-join,verdict-join-reopen}.json + 归档 tests/2026-11-03-P3屏幕共享/evidence/p3b06/"
+      },
+      "status": "frozen-p3b06-anchor",
+      "supersededBy": "P3B-02-dirtyregion",
+      "supersededAt": "2026-11-18T09:54:43+08:00"
+    },
+    {
+      "buildId": "P3B-04-idr-bypass",
+      "sha256": "5ca26262d085f90f06c7b6d2c654af1878c4eca9f14792ba49bcd00ab5364ac5",
+      "bytes": 29899264,
+      "mtime": "2026-11-17T22:53:03+08:00",
+      "buildHead": "436a0f22b74673a3481664b189d665f0d5488573",
+      "buildSourceNote": "build 树=436a0f2；由 --update-freeze 登记",
+      "builtAt": "2026-11-17T22:53:06+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v24.14.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-04-idr-bypass",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/p3b04-build-native.log（cargo release 4m25s 单次成功；LK_CUSTOM_WEBRTC=C:\\RiceTalk\\cache\\webrtc\\win-x64-release）",
+        "matrixLog": null,
+        "gateLog": "C:/RiceTalk/tmp/p3b04-verify-gate.log（verify-native-frozen --gate --expect-config 于冻结提交+gate 锚轮换后复跑 exit 0）",
+        "injectLog": null,
+        "cargoLog": "C:/RiceTalk/tmp/p3b04-cargo-test.log（cargo test --lib 186 passed / 0 failed，新增 force_idr_bypasses_throttle）+ C:/RiceTalk/tmp/p3b04-clippy.log（clippy --all-targets -D warnings exit 0）",
+        "gateResult": "T-P3B-04（R10-KL1）于 2026-11-17 真机验收 3/3 PASS：①cargo test --lib 186 passed（含 force_idr_bypasses_throttle：兜底置位时 10ms 间隔也放行+全生命周期不悬挂）；②静态档 PLI→IDR ×20 p95=75ms（判据 <200ms）、>700ms 长尾=0（修复前 773-811ms 发生率 10-40%）；③动态档 ×20 p95=99ms 长尾=0（回归对照）。数据 C:/RiceTalk/tmp/p3b04/{pli-idr-static,pli-idr-dynamic}.jsonl + verdict-pli-*.json"
+      },
+      "status": "frozen-p3b04-anchor",
+      "supersededBy": "P3B-06-spspps",
+      "supersededAt": "2026-11-17T23:38:11+08:00"
+    },
+    {
+      "buildId": "P3B-01-suppress",
+      "sha256": "8cbabcfb37c5acda3b8a31e0ccdf6c2ec9c44ae688b3f45e6a84924397cc0293",
+      "bytes": 29957632,
+      "mtime": "2026-11-17T19:00:27+08:00",
+      "buildHead": "0849ca4554a735ee72351ba937aa5bf9f28db0f8",
+      "buildSourceNote": "build 树=0849ca4；由 --update-freeze 登记",
+      "builtAt": "2026-11-17T19:31:37+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v24.14.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=P3B-01-suppress",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/p3b01-build-native.log（cargo release 5m38s 单次成功；LK_CUSTOM_WEBRTC=C:\\RiceTalk\\cache\\webrtc\\win-x64-release）",
+        "matrixLog": null,
+        "gateLog": "C:/RiceTalk/tmp/p3b01-verify-gate2.log（verify-native-frozen --gate --expect-config scripts/release-gate.json 于冻结提交 44fe6fb+gate 锚轮换后终验 exit 0，22 项全 PASS）",
+        "injectLog": null,
+        "cargoLog": "C:/RiceTalk/tmp/p3b01-cargo-test.log（cargo test --lib 185 passed / 0 failed，含 frame_metrics_gate / hash_unchanged_no_encode / static_supp_counter 三新用例；clippy --all-targets -D warnings exit 0）",
+        "gateResult": "T-P3B-01 于 2026-11-17 真机验收 4/4 PASS（C:/RiceTalk/tmp/p3b01/verdict.json overallPass=true）：①cargo test --lib 185 passed 含三新用例名+clippy exit 0；②cargo build --release 通过且 Cargo.toml/lock 零 diff（无新增依赖）；③静态 10s×3 直驱 .node（WGC 采集本屏+1080p30 text 档）suppRatio=1.000/1.000/1.000、avgKbps=0.0/0.0/0.0（判据 <200kbps 且 >95% 抑制，远优于现状 194kbps 对照）；④动态 10s encodeFrame 推变化帧 191 帧：suppDelta=0、qualityFrames +190 正常累计。已知干扰（不属本卡文件域，转 T-P3B-04）：QSV force_key 未吐 key 包→「关键帧请求未兑现，临时 GOP=1 兜底」连环，见 diag7（C:/RiceTalk/tmp/p3b01/diag-pulse.jsonl）"
+      },
+      "status": "frozen-p3b01-anchor",
+      "supersededBy": "P3B-04-idr-bypass",
+      "supersededAt": "2026-11-17T22:53:06+08:00"
+    },
+    {
+      "buildId": "build#16",
+      "sha256": "ca33ce2a49bc9d30fcff1d0f41f177817a81b80e86df14fe9238a1af962a04f9",
+      "bytes": 29868032,
+      "mtime": "2026-11-17T02:44:04+08:00",
+      "buildHead": "15083c8f3eae5b92ca78f077847ec3f85abd6210",
+      "buildSourceNote": "build 树=15083c8；由 --update-freeze 登记",
+      "builtAt": "2026-11-17T13:58:19+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v24.14.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=build#16",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/p3a08-build16.log",
+        "matrixLog": "tests/2026-11-10-2.2.0-音频自研评测/l2/build16/（L2 离线重放 4 case：ERLE p50=37.52dB / DT p50=4.27dB / NS SNR=19.79dB / BitExact apm_out sha 40c30ad478af… 与 build#12/#14/#15 四连一致——encode.rs 切档改动不触 NAE 确定性链，属预期）+ L4 双端 60s loopback PASS（B 端 aec=off/off D2-A 不回归）+ L5 600s 长稳 PASS（C:/RiceTalk/tmp/l5-build16-clean/：pub 60032/60031、drop=0、reconnects=0、RSS 噪声级）",
+        "gateLog": "C:/RiceTalk/tmp/p3a08-verify-gate.log（verify-native-frozen --gate 于证据回填后复跑 exit 0）",
+        "injectLog": null,
+        "cargoLog": "C:/RiceTalk/tmp/p3a08-clippy.log（clippy --all-targets -D warnings exit 0，2m42s）+ C:/RiceTalk/tmp/p3a08-cargo-test.log（cargo test --lib 182 passed / 0 failed，17.40s）",
+        "gateResult": "T-P3A-08 于 2026-11-17 补跑全套：门禁三链（cargo build 4m50s 单次成功 / clippy exit 0 / test --lib 182 passed 0 failed）+ tsc 0 + vitest 镜像树 168 文件 1572 passed+9 expected fail + 冒烟 SMOKE_OK + L2/L4/L5 全 PASS；verify-native-frozen --gate 于本 evidence 回填后 exit 0"
+      },
+      "status": "frozen-p3a-anchor",
+      "supersededBy": "P3B-01-suppress",
+      "supersededAt": "2026-11-17T19:31:37+08:00"
+    },
+    {
+      "buildId": "build#15",
+      "sha256": "a804f36bb86684af2304678e63243526ab6d76eb0ef0913c5642519f0892ef3e",
+      "bytes": 29918720,
+      "mtime": "2026-11-15T22:26:37+08:00",
+      "buildHead": "e5877ebf7d703235fc1c0a5f75b998e1e008ad46",
+      "buildSourceNote": "build 树=e5877eb；由 --update-freeze 登记",
+      "builtAt": "2026-11-15T22:26:43+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v24.10.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=build#15",
+      "evidence": {
+        "buildLog": "C:\\RiceTalk\\tmp\\build15-native2.log",
+        "matrixLog": "tests/2026-11-10-2.2.0-音频自研评测/l2/build15/（L2 离线重放 4 case：ERLE p50=37.52dB / DT p50=4.27dB / NS SNR=19.79dB / BitExact apm_out sha 40c30ad478af… 与 build#12/#14 完全一致——D2-A 仅改 loopback 分支参考默认值，非 loopback 确定性链逐位未变）",
+        "gateLog": "C:/RiceTalk/tmp/verify15.log（verify-packaged-native --gate 终验：unpacked + portable exe 双 PASS exit 0，回填后复跑）",
+        "injectLog": null,
+        "cargoLog": "C:/RiceTalk/tmp/gate15.log（BUILD/CLIPPY/TEST_EXIT=0，177 passed / 0 failed；含 loopback_capture_defaults_aec_ref_off_only_when_implicit 纯函数 5 case）",
+        "gateResult": "L2 离线重放 4/4 PASS（2026-11-15）；verify-packaged-native --gate 于证据回填后 exit 0"
+      },
+      "status": "frozen-2.2.1-anchor",
+      "supersededBy": "build#16",
+      "supersededAt": "2026-11-17T13:58:19+08:00"
+    },
+    {
+      "buildId": "build#14",
+      "sha256": "1da63c4d16d5d53bfbab9f7a60156fe2e2022f09db022594b94a8b6354791409",
+      "bytes": 29874688,
+      "mtime": "2026-11-14T22:47:29+08:00",
+      "buildHead": "ae112c0b1540dd936aac96ff3375f0bdb022327d",
+      "buildSourceNote": "build 树=ae112c0；由 --update-freeze 登记",
+      "builtAt": "2026-11-14T22:47:35+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "unknown",
+        "node": "v24.10.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=build#14",
+      "evidence": {
+        "buildLog": "C:\\RiceTalk\\tmp\\build14-native2.log",
+        "matrixLog": "tests/2026-11-10-2.2.0-音频自研评测/l2/build14/（L2 离线重放 4 case：ERLE p50=37.52dB / DT 严格口径 p50=2.76dB / NS SNR=19.93dB / BitExact apm_out sha 40c30ad478af… 与 build#12 完全一致——引擎确定性链未受方案B影响）",
+        "gateLog": "C:/RiceTalk/tmp/verify14c.log（verify-packaged-native --gate 终验：unpacked + portable exe 双 PASS exit 0）",
+        "injectLog": null,
+        "cargoLog": "C:/RiceTalk/tmp/gate14.log（BUILD/CLIPPY/TEST_EXIT=0，176 passed / 0 failed）",
+        "gateResult": "L2 离线重放 4/4 PASS（2026-11-15）；verify-packaged-native --gate 于证据回填后 exit 0"
+      },
+      "status": "frozen-2.2.x-anchor",
+      "supersededBy": "build#15",
+      "supersededAt": "2026-11-15T22:26:43+08:00"
+    },
+    {
+      "buildId": "build#13",
+      "sha256": "c779c57fa581a7268ccb86142aa4c19620971eab6dc037f7c3f4cf3259f5c842",
+      "bytes": 29858816,
+      "mtime": "2026-11-12T12:43:27+08:00",
+      "buildHead": "b6cd69222079c4fd51a3c65130ae3069b2b83eba",
+      "buildSourceNote": "build 树=b6cd692；由 --update-freeze 登记",
+      "builtAt": "2026-11-12T12:51:37+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "VS Build Tools 17.0 (vcvars64)",
+        "node": "v24.21.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=build#13",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/build13-20261112.log",
+        "matrixLog": null,
+        "gateLog": null,
+        "injectLog": null,
+        "cargoLog": null,
+        "gateResult": "未验证（登记新锚后需补跑矩阵/闸门并回填证据）"
+      },
+      "status": "frozen-pending-verification",
+      "supersededBy": "build#14",
+      "supersededAt": "2026-11-14T22:47:35+08:00"
+    },
+    {
+      "buildId": "build#13",
+      "sha256": "ae5cc32eadc1ae3f2aeb4185bda2bc0986ed35d10107d7dfcb5f876e232c7575",
+      "bytes": 29976064,
+      "mtime": "2026-11-12T10:44:08+08:00",
+      "buildHead": "b6cd69222079c4fd51a3c65130ae3069b2b83eba",
+      "buildSourceNote": "build 树=b6cd692；由 --update-freeze 登记",
+      "builtAt": "2026-11-12T10:51:48+08:00",
+      "builder": "build-native-screenshare.mjs --update-freeze",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "VS Build Tools 17.0 (vcvars64)",
+        "node": "v24.21.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=build#13",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/build13-20261112.log",
+        "matrixLog": null,
+        "gateLog": null,
+        "injectLog": null,
+        "cargoLog": null,
+        "gateResult": "未验证（登记新锚后需补跑矩阵/闸门并回填证据）"
+      },
+      "status": "frozen-pending-verification",
+      "supersededBy": "build#13",
+      "supersededAt": "2026-11-12T12:51:37+08:00"
+    },
+    {
+      "buildId": "build#12",
+      "sha256": "bfba77c8f398284062f61a3ff1f594eb6db9e2558f2115e4c31e1c4e448a1f03",
+      "bytes": 29972480,
+      "mtime": "2026-11-10T22:55:36+08:00",
+      "buildHead": "b6d4835c49e9c3425c6af06a9555600c07b2ebac",
+      "buildSourceNote": "build 树=b6d4835（2.2.0 W3 ①–⑦ + W6；.node 含 AEC 默认 render 参考 + 无帧看门狗降级、删 playback-tap、上行静音不停会话、clippy 清零）；.node 冻结提交随本笔提交",
+      "builtAt": "2026-11-10T22:55:46+08:00",
+      "builder": "ops（2.2.0 自主开发批次；D8 单次构建纪律）",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "VS Build Tools 17.0 (vcvars64)",
+        "node": "v24.21.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=build#12",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/build12-20261110.log（cargo release 7m40s，单次成功）",
+        "matrixLog": "2.2.0 L2 离线门禁报告：tests/2026-11-10-2.2.0-音频自研评测/l2/build12/（build#12 上以 --aec-ref render 复跑）",
+        "gateLog": "C:/RiceTalk/tmp/build12-verify.log",
+        "injectLog": null,
+        "cargoLog": "C:/RiceTalk/tmp/build12-cargo-test.log",
+        "gateResult": "ops 于 2026-11-10 执行 node scripts/verify-native-frozen.mjs --gate --expect-config scripts/release-gate.json → exit 0（详见 gateLog）"
+      },
+      "status": "frozen-2.2.0-anchor",
+      "supersededBy": "build#13",
+      "supersededAt": "2026-11-12T10:51:48+08:00"
+    },
+    {
+      "buildId": "build#11",
+      "sha256": "4cbe4846fdac05ee50dffcf693c57c68d83d85d74d63e45a02a1f342e4d4e5e6",
+      "bytes": 29541888,
+      "mtime": "2026-11-07T18:45:47+08:00",
+      "buildHead": "1f82e8df0ef5e0e21b907eb816eaac5326461944",
+      "buildSourceNote": "build 树=1f82e8d（2.1.1 task-1 四笔：R10 静态 PLI 即时放行 081c935、M7-4b 诊断口径三项 882d681、A13-5 refTap 稳态刷新 437e5a8、CHANGELOG 登记 1f82e8d）；.node 冻结提交随本笔提交",
+      "builtAt": "2026-11-07T18:45:49+08:00",
+      "builder": "ops（task-3；Lead GO 后单次构建纪律）",
+      "toolchain": {
+        "cargo": "1.99.1 (5f94df478 2026-08-27)",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "VS Build Tools 17.14.44 (vcvars64)",
+        "node": "v24.21.0"
+      },
+      "command": "node scripts/build-native-screenshare.mjs --update-freeze --build-id=build#11（vcvars64 + RUSTUP_TOOLCHAIN=stable-x86_64-pc-windows-msvc + FFMPEG_DIR=C:\\RiceTalk\\cache\\ffmpeg-dev + LIBCLANG_PATH=C:\\RiceTalk\\tools\\libclang\\clang\\native + CARGO_HTTP_PROXY=空 + pushd UNC→临时盘符；不设 CARGO_TARGET_DIR）",
+      "evidence": {
+        "buildLog": "C:/RiceTalk/tmp/build11-launch-20261107-184100.log（cargo release 4m44s 单次成功，无 EBUSY；vcvars 头在日志内；启动器 build11.bat 亦归档于同目录）",
+        "matrixLog": "2.1.1 无新增矩阵要求（沿用 build#10 矩阵口径；task-4 包口径补测由 tester 执行后另行归档）",
+        "gateLog": "C:/RiceTalk/tmp/build11-verify.log（ops 于 2026-11-07 执行 node scripts/verify-native-frozen.mjs --gate --expect-config scripts/release-gate.json）",
+        "injectLog": null,
+        "cargoLog": "C:/RiceTalk/tmp/build11-cargo-test.log（ops 于 1f82e8d 实树复跑 cargo test --lib nae：123 passed / 0 failed / 14 filtered out，18.27s；与 task-1 本地副本全量 cargo test --lib 137 passed 口径互洽：123+14=137。debug 链 webrtc-sys 依赖因 target 路径指纹变化触发重下载，经本机 Clash 代理完成，不影响 release 冻结件）",
+        "gateResult": "ops 于 2026-11-07 执行 node scripts/verify-native-frozen.mjs --gate --expect-config scripts/release-gate.json → exit 0（详见 gateLog，于冻结提交后终验）；负例（tmp 副本将 status 回退为待验证值 → 校验 exit 1）另证"
+      },
+      "status": "frozen-2.1.1-anchor",
+      "supersededBy": "build#12",
+      "supersededAt": "2026-11-10T22:55:46+08:00"
+    },
+    {
+      "buildId": "build#10",
+      "sha256": "1590ba2c229c8a9033d73fef57e9a162e4ea06fd46294058f91a377d5a702834",
+      "bytes": 29608960,
+      "mtime": "2026-11-06T01:36:55+08:00",
+      "buildHead": "337df28c10188c6b2066845a56d98f17ce90339f",
+      "buildSourceNote": "build 树 = 337df28c（M7-4 4 笔：playback-tap Rust/JS 通路与测试）；.node 冻结提交随本笔提交",
+      "builtAt": "2026-11-06T01:33:20+08:00",
+      "builder": "Lead（D8 单次构建纪律；client-m4 未重建）",
+      "toolchain": {
+        "cargo": "1.99.1",
+        "rustToolchain": "stable-x86_64-pc-windows-msvc",
+        "msvc": "VS Build Tools 17.14.44 (vcvars64)",
+        "node": "v24.21.0 (仅脚本执行，不参与 .node 构建)"
+      },
+      "command": "node scripts/build-native-screenshare.mjs（vcvars64 + RUSTUP_TOOLCHAIN=stable-x86_64-pc-windows-msvc；不设 CARGO_TARGET_DIR）",
+      "evidence": {
+        "buildLog": "C:\\RiceTalk\\tmp\\build10-20261106-013320.log（cargo 3m34s；首次复制 SMB EBUSY）",
+        "buildLogRetry": "C:\\RiceTalk\\tmp\\build10-20261106-013753.log（增量复制 6.77s exit 0）",
+        "matrixLog": "待 client-review 的 M7-5a 矩阵产出后回填路径（2026-11-06）",
+        "gateLog": "待 client-review 的 M7-5a 独立闸门产出后回填路径（2026-11-06）",
+        "gateResult": "client-m4 于 2026-11-06 执行 node scripts/verify-native-frozen.mjs --gate --expect-config scripts/release-gate.json → exit 0（22 项 PASS；见 C:\\RiceTalk\\tmp\\build10-verify.log 与 build10-verify.json）；M7-5a 矩阵/闸门结论由 client-review 产出后回填",
+        "cargoLog": "C:/RiceTalk/tmp/build10-cargo-test.log（Lead 于 build#10 HEAD 337df28c 复跑 cargo test --lib nae：121 passed / 0 failed / 12 filtered out，见日志尾；构建机标准日志含 cmd/head/start/end）"
+      },
+      "status": "frozen-m7-anchor",
+      "supersededBy": "build#11",
+      "supersededAt": "2026-11-07T18:45:49+08:00"
+    },
+    {
+      "buildId": "build#9",
+      "sha256": "9ce6b40839b6cb33ad3190509ae34104ad96db064f97dcda34dc5f0f2bfc99ac",
+      "bytes": 29549568,
+      "mtime": "2026-11-05T10:17:42+08:00",
+      "buildHead": "adec9284bd604fb748d453c48fe422cfcdbacbeb",
+      "note": "2.0.0/2.0.1/2.0.2 包内锚，已被 build#10 取代，不得作为当前锚",
+      "evidence": {
+        "buildLog": "C:\\RiceTalk\\tmp\\build9-20261105-101407.log"
+      }
+    },
+    {
+      "buildId": "build#8",
+      "sha256": "28a4068f892eb82ea88333d1304d599877717c7019fa3d77954ee4293a8e3022",
+      "bytes": 29550080,
+      "mtime": "2026-11-05T09:31:58+08:00",
+      "buildHead": "869cc18",
+      "note": "M4 闸门锚（task-22 回退 patch）；已被 build#9 取代，不得作为当前锚",
+      "evidence": {
+        "buildLog": "C:\\RiceTalk\\tmp\\build7-20261105-092910.log"
+      }
+    },
+    {
+      "buildId": "build#6",
+      "sha256": "7ed387079906667f7ad4711a06d2d74598d4f3505f963c62dc7c2d4ebaed4568",
+      "bytes": 29554176,
+      "mtime": "2026-11-05T05:47:20+08:00",
+      "buildHead": "a87229f",
+      "note": "M4 首冻结锚（S0–S4）；已被 build#9 取代",
+      "evidence": {
+        "buildLog": "C:\\RiceTalk\\tmp\\build6-20261105-054435.log"
+      }
+    },
+    {
+      "buildId": "build#5",
+      "sha256": "bf8fcb786de5ee670c9ed534bae5ec6011071f96e198d10dbfb2c8305c295d77",
+      "bytes": 29500416,
+      "mtime": null,
+      "buildHead": "6d715ef",
+      "note": "2.0.0-pre.3 包内历史锚（发布窗口 MANIFEST）；仅用于历史包核对，禁止当作当前锚",
+      "evidence": {
+        "manifest": "发布窗口/2.0.0-pre.3/MANIFEST.txt"
+      }
+    },
+    {
+      "at": "2026-11-20T01:40:00+08:00",
+      "action": "evidence-backfill",
+      "buildId": "P3B-10-content-policy",
+      "note": "T-P3B-10 验收②③直推轮 PASS 后回填 status/证据；gate 终验复跑通过"
+    },
+    {
+      "at": "2026-11-20T02:05:00+08:00",
+      "action": "gate-rerun",
+      "buildId": "P3B-10-content-policy",
+      "note": "冻结提交 c2e2c56 后复跑 verify-native-frozen --gate exit 0（21 PASS/0 FAIL）；gate-final2.log 归档"
+    }
+  ]
+}

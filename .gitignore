@@ -1,0 +1,38 @@
+# dependencies / build output
+node_modules/
+dist/
+dist-electron/
+release/
+release-dev/
+out/
+target/
+
+# runtime data
+storage/
+logs/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+.env
+.env.*
+!.env.example
+
+# local artifacts
+*.exe
+*.exe~
+*.log
+*.pid
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db
+
+# local caches
+.playwright/
+playwright-report/
+test-results/
+.vscode/
+.idea/

@@ -1,0 +1,4 @@
+{
+  "version": "1.0.0",
+  "note": "正式发布版本号（与内部开发版本 package.json 分离）。仅发布构建使用：node scripts/build-release.mjs portable --official；开发构建忽略本文件。"
+}

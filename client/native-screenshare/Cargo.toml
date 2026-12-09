@@ -1,0 +1,51 @@
+[package]
+name = "native-screenshare"
+version = "0.1.0"
+edition = "2021"
+description = "RidgeRiceTalk screenshare native module: FFmpeg dual-track H.264 encode + LiveKit PreEncoded publish"
+license = "MIT"
+publish = false
+
+[lib]
+# rlib：供 examples/video_ring_bench.rs（T-P41-02 基准）链接本 crate；
+# cdylib 仍是唯一 .node 产物（build-native-screenshare.mjs 只取 cdylib）。
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+sonora = "=0.2.0"
+napi = { version = "2.16", features = ["napi8", "tokio_rt"] }
+napi-derive = "2.16"
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+
+# LiveKit PreEncoded publish path (PR#1223, merged into rust-sdks).
+# Pinned exact versions — must match the verified PoC in 开发/poc-livekit-h264.
+livekit = "=0.8.2"
+livekit-api = "=0.6.2"
+libwebrtc = "=0.3.44"
+windows-capture = "2.0.1"
+windows = { version = "0.62", features = ["Win32_System_LibraryLoader", "Win32_Foundation", "Win32_Media_Audio", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Threading", "Win32_System_Variant", "Win32_System_Ole", "Win32_Security", "Win32_Graphics_Direct3D11", "Win32_Graphics_Direct3D", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common"] }
+windows-core = "0.62"
+ffmpeg-sys-next = { version = "9.0.0", features = ["avcodec", "avformat", "avfilter", "swscale", "swresample"] }
+
+# NAE（Native Audio Engine，task-177 M1）依赖：与 src/audio-processor 逐版本对齐，
+# 避免同一进程里出现两份 cpal / windows 后端。
+cpal = "=0.18.2"
+crossbeam-channel = "=0.5.15"
+
+# 2.2.0 P1 下行：`session.rs` 用 `StreamMap` 同时轮询多条 NativeAudioStream。
+# 已存在于 livekit 传递依赖树（Cargo.lock 无新条目），不触发 libwebrtc 重编。
+# T28 examples/voice_subscriber.rs 同样依赖它。
+tokio-stream = "0.1"
+
+# P4-1 T-P41-02：解码帧命名共享内存环形缓冲（Windows CreateFileMapping 封装）。
+# 版本对齐原则（设计增量 §C）：钉 0.12 系（纯 Rust + 系统调用封装，无 C++ 构建链），
+# 与既有依赖树无冲突——引入后以 `cargo tree -i` 复核不产生共享依赖双版本；
+# libwebrtc（=0.3.44）路径零改动，不触发重编。
+shared_memory = "0.12"
+
+[build-dependencies]
+napi-build = "2.1"
+
+[profile.release]
+lto = true

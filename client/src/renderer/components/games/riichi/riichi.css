@@ -1,0 +1,342 @@
+/*
+ * 日麻牌桌动效与交互（task-79）。
+ * 只作用于 `.riichi-*` 组件作用域，避免污染全局样式；颜色一律用组件内联 token 或 styles.css 语义 token。
+ * 所有动画 ≤300ms，仅使用 transform / opacity（60fps），并在 prefers-reduced-motion 下全部关闭。
+ */
+
+.riichi-table {
+  /* 桌面容器：绒布渐变由内联 token 提供，这里补 hover/描边等细节 */
+  border-radius: 14px;
+}
+
+.riichi-tile {
+  will-change: transform;
+  transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
+}
+
+button.riichi-tile:not(:disabled):hover {
+  transform: translateY(-4px);
+}
+
+button.riichi-tile:not(:disabled):active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* 摸牌位上浮：进入时从牌桌下方浮起（父组件给 .riichi-drawn-in） */
+.riichi-drawn-in {
+  animation: riichi-draw-in 220ms ease-out both;
+}
+
+@keyframes riichi-draw-in {
+  from {
+    transform: translateY(10px) scale(0.96);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(-6px) scale(1);
+    opacity: 1;
+  }
+}
+
+/* 打出的牌飞入牌河 */
+.riichi-discard-in {
+  animation: riichi-discard-in 200ms ease-out both;
+}
+
+@keyframes riichi-discard-in {
+  from {
+    transform: translateY(-10px) scale(0.9);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* 和牌张高亮 */
+.riichi-win-glow {
+  animation: riichi-win-glow 900ms ease-in-out 2;
+}
+
+@keyframes riichi-win-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 182, 76, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(232, 182, 76, 0.85);
+  }
+}
+
+/* 立直棒落下 */
+.riichi-stick-drop {
+  animation: riichi-stick-drop 240ms cubic-bezier(0.2, 0.8, 0.3, 1.1) both;
+}
+
+@keyframes riichi-stick-drop {
+  from {
+    transform: translateY(-14px) rotate(-8deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* 点炮轻微震屏：只作用于牌桌内层，不移动整个窗口 */
+.riichi-shake {
+  animation: riichi-shake 180ms ease-in-out 1;
+}
+
+@keyframes riichi-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  60% {
+    transform: translateX(3px);
+  }
+  85% {
+    transform: translateX(-1px);
+  }
+}
+
+/* 结算面板进入 */
+.riichi-settlement {
+  animation: riichi-settlement-in 260ms ease-out both;
+}
+
+@keyframes riichi-settlement-in {
+  from {
+    transform: translateY(12px) scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* 推荐按钮呼吸（和/立直/吃碰） */
+.riichi-action-btn.is-recommended {
+  animation: riichi-recommend 1.6s ease-in-out infinite;
+}
+
+@keyframes riichi-recommend {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(232, 182, 76, 0.25) inset;
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(232, 182, 76, 0.65) inset;
+  }
+}
+
+.riichi-action-btn:not(:disabled):active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* 系统开启「减少动效」：关闭全部动画/过渡（task-79 验收要求） */
+@media (prefers-reduced-motion: reduce) {
+  .riichi-table *,
+  .riichi-table *::before,
+  .riichi-table *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== task-79 节点 2：响应式牌面尺寸（B 维）+ 桌面质感（V 维） ===== */
+/* 牌面尺寸全部走 CSS 变量，RiichiTile 用 var(--riichi-tile-w-*, 兜底 px)，
+   因此在 1440/1280/1024/900 四档下自动缩放，不需要 JS 量屏（rubric T3/B）。 */
+.riichi-table {
+  --riichi-tile-w-md: 46px;
+  --riichi-tile-h-md: 64px;
+  --riichi-tile-w-sm: 32px;
+  --riichi-tile-h-sm: 44px;
+  --riichi-tile-w-xs: 22px;
+  --riichi-tile-h-xs: 30px;
+  --riichi-hand-gap: 4px;
+}
+@media (max-width: 1440px) {
+  .riichi-table { --riichi-tile-w-md: 44px; --riichi-tile-h-md: 61px; }
+}
+@media (max-width: 1280px) {
+  .riichi-table {
+    --riichi-tile-w-md: 40px; --riichi-tile-h-md: 56px;
+    --riichi-tile-w-sm: 29px; --riichi-tile-h-sm: 40px;
+  }
+}
+@media (max-width: 1024px) {
+  .riichi-table {
+    --riichi-tile-w-md: 34px; --riichi-tile-h-md: 47px;
+    --riichi-tile-w-sm: 25px; --riichi-tile-h-sm: 35px;
+    --riichi-tile-w-xs: 19px; --riichi-tile-h-xs: 26px;
+  }
+}
+@media (max-width: 900px) {
+  .riichi-table {
+    --riichi-tile-w-md: 30px; --riichi-tile-h-md: 42px; --riichi-hand-gap: 3px;
+  }
+}
+
+/* 绒布：藏青渐变 + 中央斜纹/花纹（rubric V1「不是纯黑或纯灰」），只用伪元素叠纹理，不加 DOM 节点。 */
+.riichi-table-felt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.028) 0 2px, transparent 2px 9px),
+    radial-gradient(120% 90% at 50% 42%, rgba(255, 255, 255, 0.06) 0%, transparent 62%);
+  mix-blend-mode: screen;
+}
+
+/* 手牌：牌缝 ≤4px（rubric V2），选中上浮 6px（H1）。 */
+.riichi-hand { gap: var(--riichi-hand-gap); }
+.riichi-hand .riichi-tile.is-selected { transform: translateY(-6px); }
+.riichi-hand .riichi-tile { transition: transform 120ms ease, box-shadow 120ms ease; }
+
+/* 摸牌位与手牌之间留 ≈1 张牌宽的间隙（rubric V2），由主组件 inline margin 控制。 */
+
+/* 发牌级联：40–60ms/张（rubric A1），只动 transform/opacity。 */
+@keyframes riichi-deal-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.riichi-hand .riichi-tile[data-deal-index] {
+  animation: riichi-deal-in 180ms ease-out backwards;
+  animation-delay: calc(var(--riichi-deal-index, 0) * 45ms);
+}
+
+/* 出牌飞入牌河 160ms ease-out（rubric A2），带 0.8:1 起始缩放。 */
+@keyframes riichi-discard-fly {
+  from { opacity: 0; transform: translateY(-10px) scale(0.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.riichi-river .riichi-tile[data-fresh='true'] {
+  animation: riichi-discard-fly 160ms ease-out;
+}
+
+/* 摸牌自牌山抬升 120ms（rubric A1）。 */
+@keyframes riichi-draw-lift {
+  from { opacity: 0; transform: translateY(12px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.riichi-drawn-slot .riichi-tile { animation: riichi-draw-lift 120ms ease-out; }
+
+/* 结算演出：面板淡入 + 役种逐条浮现（rubric A4），总时长 ≤300ms。 */
+.riichi-settlement-reveal { animation: riichi-settle-in 220ms ease-out both; }
+.riichi-settlement-reveal .riichi-yaku-row { animation: riichi-yaku-in 180ms ease-out both; }
+.riichi-settlement-reveal .riichi-yaku-row:nth-child(1) { animation-delay: 40ms; }
+.riichi-settlement-reveal .riichi-yaku-row:nth-child(2) { animation-delay: 80ms; }
+.riichi-settlement-reveal .riichi-yaku-row:nth-child(3) { animation-delay: 120ms; }
+.riichi-settlement-reveal .riichi-yaku-row:nth-child(4) { animation-delay: 160ms; }
+.riichi-settlement-reveal .riichi-yaku-row:nth-child(5) { animation-delay: 200ms; }
+@keyframes riichi-settle-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes riichi-yaku-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* 当前玩家计时/主色高亮脉动（rubric V3），1200ms 低频，不影响布局。 */
+@keyframes riichi-active-pulse {
+  0%, 100% { box-shadow: 0 0 0 1px var(--accent); }
+  50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+}
+.riichi-seat-card.is-active { animation: riichi-active-pulse 1200ms ease-in-out infinite; }
+
+/* reduce-motion：所有动效关闭（rubric T3 / D6）。 */
+@media (prefers-reduced-motion: reduce) {
+  .riichi-hand .riichi-tile[data-deal-index],
+  .riichi-river .riichi-tile[data-fresh='true'],
+  .riichi-drawn-slot .riichi-tile,
+  .riichi-settlement-reveal,
+  .riichi-settlement-reveal .riichi-yaku-row,
+  .riichi-seat-card.is-active,
+  .riichi-stick-drop,
+  .riichi-shake {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== 1.9.6-D1 日麻 P2 增量（task-145）：P2-1 牌背放大 / P2-3 桌面立直棒 / P2-6 900 窄宽 ===== */
+
+/* P2-1：牌背尺寸改由 RiichiTile 的 xs 变量驱动（≈12×28），允许溢出牌河面板宽度 */
+.riichi-river [data-testid='riichi-hand-backs'] {
+  overflow: visible;
+}
+
+/* P2-3：桌面立直棒（金棒横置，复用 .riichi-stick-drop 的 240ms 落下，不重复定义 keyframes） */
+.riichi-table-sticks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  flex: 0 0 auto;
+  padding-bottom: 6px;
+}
+
+.riichi-table-stick {
+  width: 18px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f6cc72 0%, #d9a13a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 0 #a86b18;
+}
+
+/* P2-6：900 窄宽——手牌 32×45（rubric「不换行、不重叠」），座位卡收成单行 */
+@media (max-width: 900px) {
+  .riichi-table {
+    --riichi-tile-w-md: 32px;
+    --riichi-tile-h-md: 45px;
+    --riichi-hand-gap: 2px;
+    padding: 12px;
+  }
+
+  .riichi-seat-card {
+    padding: 6px 8px !important;
+    gap: 2px !important;
+  }
+
+  .riichi-seat-score-row {
+    gap: 5px !important;
+  }
+
+  .riichi-seat-score-row > span:first-child {
+    font-size: 15px !important;
+  }
+
+  /* 窄卡内空间不足：隐藏「手牌 N」，只留点数与「你」（与 P2-6 目标一致） */
+  .riichi-seat-card .riichi-hand-count {
+    display: none;
+  }
+
+  /* 手牌区右侧给全局聊天 FAB 让位，避免压住「摸」槽 */
+  .riichi-hand {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-right: 56px;
+  }
+}
+
+/* P2-1：单张对手牌背（≈12×28，尺寸随 xs 档位缩放；三段色阶 + 内高光） */
+.riichi-hand-back {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: calc(var(--riichi-tile-w-xs, 22px) * 0.55);
+  height: calc(var(--riichi-tile-h-xs, 30px) * 0.93);
+  border-radius: 2.5px;
+  background: linear-gradient(180deg, #f2b64d 0%, #d98f2b 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 0 #a86b18;
+}

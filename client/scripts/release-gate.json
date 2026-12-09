@@ -1,0 +1,176 @@
+{
+  "schema": "rrt-release-gate/v1",
+  "appVersion": "2.4.0",
+  "buildId": "build#19",
+  "sha256": "2882521e18adab9ed5b48242d27917fc6b5b865cd7f3b240205c0b38cb61a8ce",
+  "bytes": 31472640,
+  "note": "外部期望锚（与 native.freeze.json 独立的信任根）：发布门禁必须同时满足本文件与 freeze；本文件不进 freeze、不由构建脚本改写（登记锚时手工同步）。build#19=2.4.0 候选锚（T-P43-05 出包链登记：承载 build#18 全部能力+T-P43-04 4K 双修复【nae/session.rs 视频环建池 3840×2160（一槽 12.4MB×4≈49.7MB）+naeVideoRing.ts isDrawableFrame 默认 poolMax 3840×2160】+T-P43-01~03 P4-3 呈现链三卡（D3D11 NV12 双纹理上传/WebGL I420 三纹理直绘方案 B/发送链零拷贝复验分段打点）；cargo 277 passed/0 failed（T-P43-03 复验）+构建零源码改动增量 sha 逐位一致 2882521e；kill-renderer×5 崩溃隔离+故障注入降级+L2/L4/L5 回归见 T-P43-05 证据目录）。锚待 T-P43-05 出包双验（verify-packaged --gate）+L2/L4/L5 回归后回填 evidence 置 frozen-2.4.0-anchor。",
+  "approvedBy": "ops (T-P43-05 自主执行，用户既有授权)",
+  "approvedAt": "2026-11-29",
+  "history": [
+    {
+      "appVersion": "2.3.0",
+      "buildId": "build#17",
+      "sha256": "5eba0e1804d7795d741f2fb9e1cfd5761b749038714a107703ced3393a3753ed",
+      "bytes": 30163968,
+      "note": "外部期望锚（与 native.freeze.json 独立的信任根）：发布门禁必须同时满足本文件与 freeze；本文件不进 freeze、不由构建脚本改写（登记锚时手工同步）。build#17=2.3.0 候选锚（T-VER-07 出包链固化登记，一次轮换承载 P3 全量+T-AUD-01~05 音频热切换链+KV-2601 forced_idr 三件套——取代 P3B-12-cap2pub 9d347f3a，并覆盖 T-AUD-03 4b4f7f4a/T-AUD-05 c0368f37 两枚未登记中间锚；KV-2601 锚在台架三场景 OCR 96.6% 复验后登记，锚登记时增量构建 46.76s 零源码改动 sha 与台架验证产物逐位一致；cargo 232/232+clippy 0+tsc 0+vitest 1583/9/0 见各卡证据）。锚待 T-VER-08 音频三件套+出包双验后回填 evidence 置 frozen-2.3.0-anchor。 【已被 build#19 取代（2026-11-29 T-P43-05 出包链登记），禁止作为当前锚】",
+      "approvedBy": "ops (T-VER-07 自主执行，用户既有授权)",
+      "approvedAt": "2026-11-21"
+    },
+    {
+      "at": "2026-11-21T22:30:00+08:00",
+      "buildId": "P3B-12-cap2pub",
+      "action": "anchor-rotate",
+      "note": "外部期望锚（与 native.freeze.json 独立的信任根）：发布门禁必须同时满足本文件与 freeze；本文件不进 freeze、不由构建脚本改写（登记锚时手工同步）。T-P3B-12 ⑤：encode.rs CAP2PUB_HIST 直方图（201 桶 0..=200ms）+CAP2PUB_SAMPLES/MAX_US/OVER80 原子计数+cap2pub_record/percentile/reset，EncodeStats 增 cap2pub_samples/p50/p95/max 四 napi 字段（cap2PubSamples/cap2PubP50Ms/cap2PubP95Ms/cap2PubMaxMs）；publish.rs take_internal_packet 出包时刻−capture_ts_us 打点（负值丢弃）；cargo 三连全绿（gate14.log 223/0+clippy 0+build 0，归档 evidence/p3b/p3b12-cargo-gate14.log）；真机读数归双端会话（LAN 服务器 187 离线 ENV-BLOCKED，见 tests/2026-11-03-P3屏幕共享/P3b-验收-20261120.md 六项判定表）。",
+      "sha256": "9d347f3a5241831f6bcbb4b1f63105f56efeeeb086047886294a1127292031eb",
+      "bytes": 30140928,
+      "approvedBy": "ops (T-P3B-12 自主执行，用户既有授权)",
+      "approvedAt": "2026-11-20"
+    },
+    {
+      "at": "2026-11-20T06:02:19+08:00",
+      "buildId": "P3B-10-content-policy",
+      "action": "anchor-rotate",
+      "note": "外部期望锚（与 native.freeze.json 独立的信任根）：发布门禁必须同时满足本文件与 freeze；本文件不进 freeze、不由构建脚本改写（登记锚时手工同步）。T-P3B-10：encode.rs evaluate_content_policy 四态策略表+content_policy_tick 幂等联动（motion 异步启停+fps_cap 提档与 ABR cap 合并 min）+content_session_reset 同点复位+6 新单测（点名三条过）+content_stats 诊断字段（clock_ms/candidate_ms/candidate——真机排查补充，b523bd28 锚在此字段上迭代）；renderer 发布侧对齐器（1s 轮询 motion vs smoothPublished，连续 2 次失配才对齐）+switch-profile 流畅档手动 motion/setScreenShareViewMode 联动；cargo test 223/0+clippy 0+release build OK+tsc 0+vitest 1583/9/0。锚待 P3B-10 真机验收后置 frozen 状态。",
+      "sha256": "6b74bdebd7e79d3a8b37ba813bef7898e419b8d9edda94c1e20821ce643b89d1",
+      "bytes": 30138880,
+      "approvedBy": "ops (T-P3B-10 自主执行，用户既有授权)",
+      "approvedAt": "2026-11-19"
+    },
+    {
+      "at": "2026-11-20T01:42:00+08:00",
+      "buildId": "P3B-10-content-policy",
+      "action": "evidence-backfill",
+      "note": "T-P3B-10 验收②③直推轮 PASS；gate 终验仅剩 git.head 待提交后自解"
+    },
+    {
+      "buildId": "P3B-10-content-policy",
+      "sha256": "b523bd289be6d86895c9ad17c7e600c91fb3ddfb7392988e974457cf88085b55",
+      "bytes": 29997568,
+      "note": "外部期望锚（与 native.freeze.json 独立的信任根）：发布门禁必须同时满足本文件与 freeze；本文件不进 freeze、不由构建脚本改写（登记锚时手工同步）。T-P3B-10：encode.rs evaluate_content_policy 四态策略表+content_policy_tick 幂等联动（motion 异步启停+fps_cap 提档与 ABR cap 合并 min）+content_session_reset 同点复位+6 新单测（policy_scroll_full_fps/policy_text_motion_off/policy_game_motion_on 点名三+video/current 无关/串反解）；renderer 发布侧对齐器（1s 轮询 motion vs smoothPublished，连续 2 次失配才对齐）+switch-profile 流畅档手动 motion/setScreenShareViewMode 联动；cargo test 223/0（点名三条过）+clippy 0+release build OK；tsc 0+vitest 1583/9/0。锚待 P3B-10 真机验收后置 frozen 状态。",
+      "approvedBy": "ops (T-P3B-10 自主执行，用户既有授权)",
+      "approvedAt": "2026-11-19"
+    },
+    {
+      "buildId": "P3B-08",
+      "sha256": "71997f5f0cd3af251f4415af315e55d6bc14a9fa4d772d2cb773063211e77179",
+      "bytes": 29978112,
+      "note": "外部期望锚（与 native.freeze.json 独立的信任根）：发布门禁必须同时满足本文件与 freeze；本文件只由 Lead/ops 在发版决策时更新。verify-native-frozen.mjs --gate --expect-config scripts/release-gate.json 强制 freeze.active 与本文件逐项一致，并在 --gate 下校验 status/evidence/mtime。P3B-08=2.3.0 候选锚（T-P3B-08 双轨发布侧：set_smooth_track_enabled async napi（PUB_LOCAL→NativeVideoSource::new_encoded(1280x720)→LocalVideoTrack screen-smooth→publish_track PreEncoded 非 simulcast）+unpublish_track 停用（幂等/房间不在即清理）+发布线程 p.track==motion 路由（SMOOTH_SOURCE 每帧现取克隆、PUB_SMOOTH_PUBLISHED 为门、未发布态 PUB_SMOOTH_DROPPED 计数）+per-track PLI（MOTION_KEY_PENDING 独立原子、request_keyframe_track 三路路由、双投段旁路节流、set_motion_track(false)/stop_encode 清残留）+ABR 双源口径修正（quality 源唯一驱动——与 T-P3B-05 决策链一致；smooth 源 rate-control 只 poll 记录 PUB_SMOOTH_ABR_LAST_KBPS 诊断；两轨合计预算以放行值扣减 motion_track_budget_kbps(2000) 后 clamp[200,8000]——修复台架实证的 min() 合并把 qTgt 2272→272 拖塌缺陷）+EncodeStats/PublishStats 增 smooth 三字段+JS 桥 setSmoothTrackEnabled（main.ts handler+preload.ts）；2 新单测 217/0+clippy -D warnings 0+tsc 0；台架 4/4 PASS：dual 3min sS 53→3175 sAbk=1500、stop 2s 停增、single 回归 qS 正常、ABR 佐证 qTgt 2181–2272 不塌；证据 tests/2026-11-03-P3屏幕共享/evidence/p3b08/；承载 P3B-07 全部能力=双轨编码侧+set_motion_track；观看端退订 screen-smooth 属 T-P3A-01 预期，视口选轨属 T-P3B-09）；取代 P3B-07（2026-11-19 T-P3B-08 收口）。出包与否由用户拍板。",
+      "approvedBy": "ops (T-P3B-08 自主执行，用户既有授权)",
+      "approvedAt": "2026-11-19"
+    },
+    {
+      "appVersion": "2.2.1",
+      "buildId": "P3B-07",
+      "sha256": "c7196ea199b72f020b6d4623c16aa8ecfaf235c11a7483727ec1662a7b25430d",
+      "bytes": 30073344,
+      "note": "外部期望锚（与 native.freeze.json 独立的信任根）：发布门禁必须同时满足本文件与 freeze；本文件只由 Lead/ops 在发版决策时更新。verify-native-frozen.mjs --gate --expect-config scripts/release-gate.json 强制 freeze.active 与本文件逐项一致，并在 --gate 下校验 status/evidence/mtime。P3B-07=2.3.0 候选锚（T-P3B-07 双轨编码侧：TrackKind 参数化 encode_nv12（quality/motion）、motion 轨独立 worker PROFILE_SMOOTH60（1280x720@60 2.0M/2.5M ContentKind::Motion g=fps 短 GOP）、共用 OUT_QUEUE 单接收端 track 字段分流+ENCODER_OUT_TX static 共享发送端、set_motion_track 启停（停止 join 回收 A=152→B=130 线程无泄漏）、EncodeStats 增 motion 五字段、JS 桥 setMotionTrackEnabled；6 新单测 215/0+clippy 0；双轨 5min 台架双计数同速 +2356、motion 1280x720、合计 792kbps=detail 2.2 倍预算的 12%；关停 5s 内 smooth 停止累计（两轮复现）；单轨回归 quality 正常+mF 恒定；证据 tests/2026-11-03-P3屏幕共享/evidence/p3b07/；承载 P3B-05-abr4 全部能力=ABR 发布端闭环；承载 P3B-03-content 全部能力=内容四态分类器）；取代 P3B-05-abr4（2026-11-19 T-P3B-07 收口）。出包与否由用户拍板。；已被 P3B-08 取代（2026-11-19 T-P3B-08 收口），禁止作为当前锚",
+      "approvedBy": "ops (T-P3B-07 自主执行，用户既有授权)",
+      "approvedAt": "2026-11-19"
+    },
+    {
+      "appVersion": "2.2.1",
+      "buildId": "P3B-05-abr4",
+      "sha256": "c69d8b0bc2aded7bf027f66ba4a46db09118c6fb07202f094b71d582533c52d4",
+      "bytes": 30023680,
+      "note": "2.3.0 候选锚（ABR 发布端闭环：publish.rs take_rate_control_request 接线+AbrDecider 迟滞防抖（预热 45s+20% 迟滞带+持久性降确认 3s+持续塌底 4 连放行+慢升 2 连+重开冷却 30s）+apply_abr_bitrate 编码器重开+set_abr_fps_cap；7 新单测 209/0；弱网台架 200kbit 净限速 REMB 塌底 200→4 连放行重开 encT 2272→200→恢复 2272 全链正确、观看端零黑屏；静态基线复跑 9.34min reoDelta=0，证据 tests/2026-11-03-P3屏幕共享/evidence/p3b05/；承载 P3B-03-content 全部能力=内容四态分类器+网格滚动回退）；已被 P3B-07 取代（2026-11-19 T-P3B-07 收口），禁止作为当前锚"
+    },
+    {
+      "appVersion": "2.2.1",
+      "buildId": "P3B-03-content",
+      "sha256": "0a5e2265fc102947d9a112f2da38459ecf70328c34bf9c41e534a011a09f5772",
+      "bytes": 29944832,
+      "note": "2.3.0 候选锚（内容识别四态分类器：content.rs 纯函数 classify+2s 迟滞+5s 防抖+8 单测、content_stats() JS 透出、encode.rs Win10 网格滚动回退（band 行≥4/64 格、质心千分比 dir=±4000）；真机走查 encodeFrame 直推口径 text 5s 内/video 2.04s/scroll 2.16s/迟滞 6 切换零抖动，证据 tests/2026-11-03-P3屏幕共享/evidence/p3b03/；承载 P3B-02-dirtyregion 全部能力=WGC 脏区接入+网格回退）；已被 P3B-05-abr4 取代（2026-11-19 T-P3B-05 收口），禁止作为当前锚"
+    },
+    {
+      "appVersion": "2.2.1",
+      "buildId": "P3B-02-dirtyregion",
+      "sha256": "8270809f9ae5b0792f9ec1f7f9dad3c8d9ac462906f3932a95340a9f75ab7fb7",
+      "bytes": 29889536,
+      "note": "2.3.0 候选锚（WGC 脏区 ReportOnly 接入：is_dirty_region_supported 探测+Default 回退+RRT_SS_NO_DIRTY=1 A/B+capture_stats 增 dirty 四字段+encode 侧脏区优先/网格回退；Win10 19045 真机回退双路验证+静态门控 suppRatio=1.000；ReportOnly 数据档待 Win11 机复核；承载 P3B-06-spspps 全部能力=SPS/PPS 前置）；已被 P3B-03-content 取代（2026-11-19 T-P3B-03 收口），禁止作为当前锚"
+    },
+    {
+      "appVersion": "2.2.1",
+      "buildId": "P3B-06-spspps",
+      "sha256": "880d810513b660f043205d8d713adce9310cfaddb2bed8e4105f3e6752afcb8b",
+      "bytes": 29838848,
+      "note": "2.3.0 候选锚（SPS/PPS NAL 前置：extradata 缓存+关键帧自含校验，中途入会 10/10（p95=975ms）+重开路径 10/10（p95=1691ms）、PLI→IDR p95=64ms 不回退；承载 P3B-04-idr-bypass 全部能力=force_idr 兜底绕节流）；已被 P3B-02-dirtyregion 取代（2026-11-18 T-P3B-02 收口），禁止作为当前锚"
+    },
+    {
+      "appVersion": "2.2.1",
+      "buildId": "P3B-04-idr-bypass",
+      "sha256": "5ca26262d085f90f06c7b6d2c654af1878c4eca9f14792ba49bcd00ab5364ac5",
+      "bytes": 29899264,
+      "note": "2.3.0 候选锚（T-P3B-04 force_idr 兜底绕节流，PLI→IDR 静态 p95=75ms/动态 p95=99ms、长尾归零；承载 P3B-01-suppress 全部能力=哈希门控静态不编码）；已被 P3B-06-spspps 取代（2026-11-18 T-P3B-06 收口），禁止作为当前锚"
+    },
+    {
+      "appVersion": "2.2.1",
+      "buildId": "P3B-01-suppress",
+      "sha256": "8cbabcfb37c5acda3b8a31e0ccdf6c2ec9c44ae688b3f45e6a84924397cc0293",
+      "bytes": 29957632,
+      "note": "2.3.0 候选锚（T-P3B-01 脏区/哈希门控静态不编码，真机静态 suppRatio=1.000/avgKbps=0、动态 suppDelta=0/quality+190；承载 build#16 全部能力）；已被 P3B-06-spspps 取代（2026-11-18 T-P3B-06 收口），禁止作为当前锚"
+    },
+    {
+      "appVersion": "2.2.1",
+      "buildId": "build#16",
+      "sha256": "ca33ce2a49bc9d30fcff1d0f41f177817a81b80e86df14fe9238a1af962a04f9",
+      "bytes": 29868032,
+      "note": "2.3.0 候选锚（P3-a 全量：切档 IPC+UI+contentKind 两档参数表+request_keyframe_now，T-P3A-08 收口登记）；已被 P3B-01-suppress 取代（2026-11-17 T-P3B-01 收口），禁止作为当前锚"
+    },
+    {
+      "appVersion": "2.2.1",
+      "buildId": "build#15",
+      "sha256": "a804f36bb86684af2304678e63243526ab6d76eb0ef0913c5642519f0892ef3e",
+      "bytes": 29918720,
+      "note": "2.2.1 发布锚（D2-A：loopback 采集引擎侧默认关 AEC 参考，显式指定恒被尊重，用户 2026-11-15 裁决；承载 build#14 全部能力=方案B渲染端点loopback采集+方案A i16回退）；已被 build#16 取代（2026-11-17 P3-a 收口），禁止作为当前锚"
+    },
+    {
+      "appVersion": "2.2.0",
+      "buildId": "build#14",
+      "sha256": "1da63c4d16d5d53bfbab9f7a60156fe2e2022f09db022594b94a8b6354791409",
+      "bytes": 29874688,
+      "note": "2.2.0 发布锚（DES-20261112-01 §9 方案B渲染端点loopback采集：deviceName两段匹配+default_output_config mix格式；含方案A i16回退一并入包；用户 2026-11-14 裁决提前到 2.2.x 解锁 L3 环回补跑；L3 环回补跑三层取证 PASS + L2 4/4 PASS 收口）；已被 build#15 取代（2026-11-15 D2-A + 2.2.1 升版），禁止作为当前锚"
+    },
+    {
+      "appVersion": "2.2.0",
+      "buildId": "build#12",
+      "sha256": "bfba77c8f398284062f61a3ff1f594eb6db9e2558f2115e4c31e1c4e448a1f03",
+      "bytes": 29972480,
+      "note": "2.2.0 发布锚（W3 NAE 转正：默认 render 参考 + 无帧看门狗降级、删 playback-tap、上行静音不停会话、Rust 下行独占播放；W6 clippy 0/0）；2026-11-11 用户决定按现状收口；已被 build#14 取代（2026-11-14 方案B裁决重建），禁止作为当前锚"
+    },
+    {
+      "appVersion": "2.1.1",
+      "buildId": "build#11",
+      "sha256": "4cbe4846fdac05ee50dffcf693c57c68d83d85d74d63e45a02a1f342e4d4e5e6",
+      "bytes": 29541888,
+      "note": "2.1.1 发布锚（R10 静态 PLI 即时放行 + M7-4b 诊断口径三项）；已被 build#12 取代，禁止作为当前锚"
+    },
+    {
+      "appVersion": "2.1.0",
+      "buildId": "build#10",
+      "sha256": "1590ba2c229c8a9033d73fef57e9a162e4ea06fd46294058f91a377d5a702834",
+      "bytes": 29608960,
+      "note": "2.1.0 包内锚（本文件 active 时代 appVersion 记 2.0.2，2.1.0 出包未回写；以 VERSIONS.md 2.1.0 验证节引用 1590ba2c 为准）；已被 build#11 取代，禁止作为当前锚"
+    },
+    {
+      "appVersion": "2.0.0",
+      "buildId": "build#9",
+      "sha256": "9ce6b40839b6cb33ad3190509ae34104ad96db064f97dcda34dc5f0f2bfc99ac",
+      "bytes": 29549568,
+      "note": "2.0.0/2.0.1/2.0.2 包内锚，已被 build#10 取代，禁止作为当前锚"
+    },
+    {
+      "appVersion": "2.0.0-pre.3",
+      "buildId": "build#5",
+      "sha256": "bf8fcb786de5ee670c9ed534bae5ec6011071f96e198d10dbfb2c8305c295d77",
+      "bytes": 29500416,
+      "note": "仅历史包核对，禁止作为 2.0.0 当前锚"
+    }
+  ],
+  "evidence": {
+    "gateResult": "PASS 2026-11-29（verify-packaged --exe --gate 双 PASS+L2/L4/L5 三件套全绿+kill-renderer×5+故障注入——T-P43-05 终验；2.4.0 portable 166029797B）",
+    "exe": "C:/RiceTalk/tmp/rel24/ridgericetalk-win/release/2.4.0/RidgeRiceTalk-2.4.0-portable.exe",
+    "evidenceDir": "tests/2026-11-29-T-P43-05-终验/"
+  },
+  "status": "frozen-2.4.0-anchor"
+}
