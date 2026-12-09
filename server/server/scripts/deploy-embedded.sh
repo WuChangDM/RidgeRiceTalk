@@ -1489,8 +1489,14 @@ if [[ "$SKIP_BUILD" != "true" ]]; then
     fi
 else
     stage "$BUILD_STAGE" "$TOTAL_STAGES" "Skipping backend build"
-    # H-1：离线包内是 ridgericetalk-server，在线产物是 ridgericetalk —— 依次探测。
-    for _cand in "$SERVER_DIR/ridgericetalk" "$SERVER_DIR/ridgericetalk-server"; do
+    # H-1：离线包内是 ridgericetalk-server，在线产物是 ridgericetalk。
+    # 离线升级时部署目录可能残留旧的 ridgericetalk（在线构建产物），它不能盖过包内
+    # 的正式版二进制 —— 离线模式优先 ridgericetalk-server。
+    _cands=("$SERVER_DIR/ridgericetalk" "$SERVER_DIR/ridgericetalk-server")
+    if [[ "${RRT_OFFLINE:-false}" == "true" || "${RRT_OFFLINE:-}" == "1" ]]; then
+        _cands=("$SERVER_DIR/ridgericetalk-server" "$SERVER_DIR/ridgericetalk")
+    fi
+    for _cand in "${_cands[@]}"; do
         if [[ -f "$_cand" ]]; then
             SERVER_BIN="$_cand"
             break
