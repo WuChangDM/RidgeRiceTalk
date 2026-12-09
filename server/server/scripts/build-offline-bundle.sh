@@ -92,7 +92,7 @@ if (( OFFICIAL )); then
         exit 1
     fi
     VERSION="$_OV"
-    say "正式发布版本号: $VERSION（开发版本号仍为 version.go 内值）"
+    echo "[offline] 正式发布版本号: $VERSION（开发版本号仍为 version.go 内值）"
 fi
 PKG_NAME="ridgetalk-offline-${VERSION}"
 OUT_ARCHIVE="$OUT_DIR/${PKG_NAME}.tar.gz"
