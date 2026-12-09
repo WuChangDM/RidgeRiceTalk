@@ -8,7 +8,12 @@ out/
 target/
 
 # runtime data
-storage/
+# storage/ 必须锚定：未锚定的规则会连带忽略 Go 源码包
+# server/server/internal/storage/*.go，导致公开仓 clone 后无法构建（2026-12-09 实测）
+/storage/
+server/storage/
+server/server/storage/
+server/server/internal/bots/storage/
 logs/
 *.db
 *.db-shm
