@@ -270,8 +270,9 @@ A：全部在 `server/storage/`（SQLite + 上传文件 + 密钥）；定期备�
 
 ## 版本与发布策略
 
-- **正式版**：`v1.0.0` 起，按 `vMAJOR.MINOR.PATCH` 发布到 GitHub Releases；资产含客户端 portable/zip 与服务端离线包。
-- **开发版**：仓库中的 `client/package.json` 与 `server/core/version/version.go` 是开发版本号，仅用于内部迭代；正式版号独立记录在仓库根 `official-version.json`。
+- **正式版**：`v1.0.0` 起，按 `vMAJOR.MINOR.PATCH` 发布到 GitHub Releases；**客户端与服务端同版本号**（1.0.0 起）。
+- Release 资产：客户端 portable/zip、服务端离线包。
+- 客户端启动时检查本仓库 Release，发现新版本提示「前往下载」。
 - 日常提交不产生正式 Release；正式发布需维护者确认。
 
 ## 参与贡献
