@@ -144,11 +144,11 @@ $t = Get-ScheduledTask -TaskName RidgeRiceTalk-Server
 > 部署脚本每次运行都会做门禁校验：任务存在且上限不是 `PT0S` 时直接 `FAIL` 并提示加 `-InstallTask` 修复。
 > 不用计划任务（手工双击 / 控制台启动）没有此限制，但**重启后不会自启**。
 
-> **已知限制（版本差异）**：本修复自 **0.4.5 / 1.11.0 包**起生效。`ridgetalk-win-server-0.4.4`（1.10.0）及更早包内的
+> **已知限制（版本差异）**：本修复自 **1.0.0 包**起生效。**1.0.0 之前**的旧包内的
 > `scripts\deploy-windows.ps1` **不识别 `-InstallTask`**（会报 `找不到与参数名称 InstallTask 匹配的参数`）。
-> 旧包部署的机器请用 1.11.0+ 包的脚本加固，或直接点源 1.11.0+ 包内的 `server\scripts\lib\windows-task.ps1`：
+> 旧包部署的机器请用 1.0.0 的脚本加固，或直接使用 1.0.0 包内的 `server\scripts\lib\windows-task.ps1`：
 > `powershell -Command ". <路径>\windows-task.ps1; Register-RidgeTalkTask -TaskName RidgeRiceTalk-Server -Repair"`
-> （只改任务设置：不重建任务、不重启服务）。旧包**不重打包**，`1.10.0-win11` 包保持原样。
+> （只改任务设置：不重建任务、不重启服务）。旧包**不重打包**。
 
 ## 八、卸载
 
