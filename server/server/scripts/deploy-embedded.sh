@@ -2103,6 +2103,59 @@ _ET_BIN="$(command -v easytier-core || true)"
 [[ -z "$_ET_BIN" && -x /usr/local/bin/easytier-core ]] && _ET_BIN=/usr/local/bin/easytier-core
 # 离线包：server/third_party/easytier/easytier-core（构建脚本解压自 easytier zip）
 [[ -z "$_ET_BIN" && -x "$SERVER_DIR/third_party/easytier/easytier-core" ]] && _ET_BIN="$SERVER_DIR/third_party/easytier/easytier-core"
+
+# NJ-48（FIX-20261210-01）：在线部署自动预置 EasyTier。
+# 历史上在线路径只认 PATH//usr/local/bin/离线包三处，干净机器一键部署后
+# /api/virtualnet/status 恒 enabled:false（虚拟局域网不可用）。这里补第四路：
+# 从 GitHub release 下载钉版资产到 server/third_party/easytier/，校验可执行后
+# 复用下方既有 hub 启动逻辑。离线模式不做网络下载（保持原行为），失败不阻断部署。
+if [[ -z "$_ET_BIN" && "${_RRT_OFFLINE:-false}" != "true" ]]; then
+    case "$(uname -m)" in
+        x86_64|amd64)  _et_arch="x86_64"  ;;
+        aarch64|arm64) _et_arch="aarch64" ;;
+        *)             _et_arch=""        ;;
+    esac
+    _et_ver="${RRT_EASYTIER_VERSION:-2.6.0}"
+    if [[ -z "$_et_arch" ]]; then
+        warn "当前架构 $(uname -m) 无钉版 EasyTier 资产，跳过自动预置（虚拟局域网将不可用）"
+    else
+        _et_dir="$SERVER_DIR/third_party/easytier"
+        _et_tmp="$(mktemp -d)"
+        _et_zip="$_et_tmp/easytier.zip"
+        _et_url="https://github.com/EasyTier/EasyTier/releases/download/v${_et_ver}/easytier-linux-${_et_arch}-v${_et_ver}.zip"
+        info "未找到 easytier-core，下载 EasyTier v${_et_ver}（约 30MiB，GitHub）..."
+        if rrt_github_download "$_et_zip" "$_et_url" "$_et_tmp/curl.err" && [[ -s "$_et_zip" ]]; then
+            mkdir -p "$_et_dir"
+            if command -v unzip >/dev/null 2>&1; then
+                unzip -j -o "$_et_zip" '*easytier-core*' -d "$_et_dir" >/dev/null 2>&1 || true
+            elif command -v python3 >/dev/null 2>&1; then
+                python3 - "$_et_zip" "$_et_dir/easytier-core" <<'PY' || true
+import sys, zipfile, os
+z = zipfile.ZipFile(sys.argv[1])
+names = [n for n in z.namelist() if os.path.basename(n) == "easytier-core"]
+if names:
+    with z.open(names[0]) as f, open(sys.argv[2], "wb") as o:
+        o.write(f.read())
+PY
+            fi
+            if [[ -s "$_et_dir/easytier-core" ]]; then
+                chmod +x "$_et_dir/easytier-core"
+                if "$_et_dir/easytier-core" --version >/dev/null 2>&1; then
+                    _ET_BIN="$_et_dir/easytier-core"
+                    ok "EasyTier 已预置: $_ET_BIN"
+                else
+                    rm -f "$_et_dir/easytier-core"
+                    warn "EasyTier 下载物无法执行（架构不符或文件损坏），已丢弃"
+                fi
+            else
+                warn "EasyTier 压缩包内未找到 easytier-core"
+            fi
+        else
+            warn "EasyTier 下载失败：虚拟局域网客户端将无可加入的 hub（可稍后重跑部署重试）"
+        fi
+        rm -rf "$_et_tmp"
+    fi
+fi
 if [[ -n "$_ET_BIN" ]]; then
     if ! pgrep -x easytier-core >/dev/null 2>&1; then
         _ET_SECRET_LINE="$(grep '^RRT_EASYTIER_SECRET=' "$ENV_FILE" | head -1 | cut -d= -f2)"
