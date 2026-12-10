@@ -5,6 +5,7 @@ import (
 	"os"
 	"strconv"
 
+	"ridgericetalk/core/idgen"
 	"ridgericetalk/internal/config"
 	"ridgericetalk/internal/database"
 	"ridgericetalk/internal/logger"
@@ -53,6 +54,12 @@ func main() {
 		fmt.Fprintf(os.Stderr, "failed to init logger: %v\n", err)
 		os.Exit(1)
 	}
+
+	// 迁移路径会生成业务 ID（如 whiteboard 独立性迁移的默认白板），
+	// idgen 未初始化时 Next() 对 nil defaultGen 解引用直接 panic
+	// （2026-12-10 二次部署实测：SQLite 已有库走到 ensureDefaultWhiteboard 崩溃）。
+	// 与服务端启动一致（internal/server/app.go）在此初始化。
+	_ = idgen.Init(1, 1)
 
 	migrationsPath := database.MigrationsDir
 	if envPath := os.Getenv("RRT_MIGRATIONS_PATH"); envPath != "" {
